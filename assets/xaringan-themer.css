@@ -46,19 +46,19 @@
   --text-color: #000000;
   --header-color: #9B3C17;
   --background-color: #FFFFFF;
-  --link-color: #201030;
-  --text-bold-color: #201030;
+  --link-color: #9B3C17;
+  --text-bold-color: #9B3C17;
   --code-highlight-color: rgba(255,255,0,0.5);
-  --inverse-text-color: #FFFFFF;
-  --inverse-background-color: #201030;
-  --inverse-header-color: #FFFFFF;
-  --inverse-link-color: #201030;
+  --inverse-text-color: #000000;
+  --inverse-background-color: #18a780;
+  --inverse-header-color: #000000;
+  --inverse-link-color: #9B3C17;
   --title-slide-background-color: #9B3C17;
   --title-slide-text-color: #FFFFFF;
   --header-background-color: #9B3C17;
   --header-background-text-color: #FFFFFF;
   --primary: #9B3C17;
-  --secondary: #201030;
+  --secondary: #18a780;
   --white: #FFFFFF;
   --black: #000000;
 }
@@ -101,7 +101,7 @@ h1, h2, h3 {
 }
 .remark-inline-code {
   font-size: var(--code-inline-font-size);
-  color: #201030;
+  color: #9B3C17;
 }
 .remark-slide-number {
   color: #9B3C17;
@@ -177,7 +177,7 @@ img, video, iframe {
   max-width: 100%;
 }
 blockquote {
-  border-left: solid 5px #20103080;
+  border-left: solid 5px #18a78080;
   padding-left: 1em;
 }
 .remark-slide table {
@@ -194,7 +194,7 @@ th, td {
 .remark-slide table:not(.table-unshaded) thead,
 .remark-slide table:not(.table-unshaded) tfoot,
 .remark-slide table:not(.table-unshaded) tr:nth-child(even) {
-  background: #D2CFD5;
+  background: #D0EDE5;
 }
 table.dataTable tbody {
   background-color: var(--background-color);
@@ -204,7 +204,7 @@ table.dataTable.display tbody tr.odd {
   background-color: var(--background-color);
 }
 table.dataTable.display tbody tr.even {
-  background-color: #D2CFD5;
+  background-color: #D0EDE5;
 }
 table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
   background-color: rgba(255, 255, 255, 0.5);

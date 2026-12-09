@@ -159,9 +159,4 @@ small {
   font-size: 0.7em;
 }
 
-.reveal pre.sourceCode code {
-  max-height: 800px;   /* Увеличиваем максимальную высоту */
-  overflow-y: auto;    /* Добавляем прокрутку, если код не влезает */
-}
-
 /*</style>*/

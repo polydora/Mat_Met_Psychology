@@ -3,10 +3,10 @@
  ***********/
 
  .remark-slide-content {
-  padding-top: 0px;
-  padding-left: 20px;
-  padding-right: 20px;
-  padding-bottom: 20px;
+  padding-top: 2px;
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-bottom: 10px;
 }
 
 /***********
@@ -42,18 +42,9 @@ p {
   font-size: 50%;
 }
 
-.red { color: #bb1000; }
-.orange { color: #e59400; }
-.yellow { color: #FFD900; }
-.gray { color: grey; }
-.grey {	color: grey; }
+/*.red { color: #9B3C17; }*/
 .green { color: #649015; }
-.blue { color: #38678F; }
-.navy { color: #000080; }
-.purple { color: purple; }
-.violet { color: #D675D6; }
-.lilac { color: #b4a7d6; }
-.army {	color: #737a36; }
+.blue { color: #132F67; }
 
 .blurred-background {
   backdrop-filter: blur(10px) saturate(70%);
@@ -83,7 +74,7 @@ pre {
 }
 
 code.hljs {
-  border-left: 3px solid #9F2D20;
+  border-left: 4px solid #9B3C17;
 }
 
 .hljs-googlecode .hljs {
@@ -91,7 +82,17 @@ code.hljs {
 }
 
 /******************
- * Scrolling *
+ * Slide scrolling
+ * (non-functional)
+ * not sure if it is a good idea anyway
+slides > slide {
+  overflow: scroll;
+ padding: 5px 40px;
+}
+.scrollable-slide .remark-slide {
+  height: 400px;
+  overflow: scroll !important;
+}
  ******************/
 
 .scroll-box-8 {
@@ -195,7 +196,6 @@ code.hljs {
     flex: 1 1 auto;
 }
 
-
 /*************************
   Custom classes
 **************************/
@@ -235,6 +235,7 @@ code.hljs {
   float: right;
   width: 60%;
 }
+
 
 .pull-left-66 {
   float: left;
@@ -278,7 +279,7 @@ code.hljs {
 /* H2 fonts */
 
 .title-slide h2 {
-  color: #C0C0C0 !important; <!--  first of type is master brand colour -->
+  color: #C0C0C0 !important; <!--  first of type is master brand red -->
   font-size: 35px;
   padding-left: 20px;
   padding-bottom: 10px;
@@ -305,7 +306,7 @@ code.hljs {
 .segue {
   text-align:center;
   vertical-align: middle;
-  background-color: #255040;
+  background-color: #303030;
   color: #ffffff;
   text-shadow: 0 0 20px #333;
 }
