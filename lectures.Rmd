@@ -46,7 +46,7 @@ opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,  fig.align = "cen
 
 ### Домашнее задание №1
 
--   [Домашнее задание](01_intro_to_R_HW1_Var_1.html)
+-   [Домашнее задание](01_intro_to_R_HW1_Var_2.html)
 <!-- -   Домашнее задание:[Вариант 2](01_intro_to_R_HW1_Var_2.html) -->
 -   Данные для выполнения домашнего задания: [catsM.xls](data/catsM.xlsx)
 
