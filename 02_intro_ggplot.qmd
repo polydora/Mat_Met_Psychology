@@ -4,10 +4,11 @@ author: "Вадим Хайтов"
 subtitle: ""
 format:
   revealjs:
+    chalkboard: true
     width: 1600
     height: 1080
     code-block-height: 700px
-    embed-resources: true
+    # embed-resources: true
     self-contained-math: true 
     slide-number: true
     code-line-numbers: true
