@@ -843,7 +843,7 @@ ggplot(df2, aes(x = Var1, y = Freq)) +
 
 # Финальная оценка
 
-<!-- Финальная оценка складывается из оценки за домашние задания (20% от финальной оценки), оценки за проект (50% от финальной оценки) и оценки за тест (30% от финальной оценки).  -->
+Финальная оценка складывается из оценки за домашние задания (20% от финальной оценки), оценки за проект (50% от финальной оценки) и оценки за тест (30% от финальной оценки).
 
 <!-- Далее распределение оценок выглядит следующим образом -->
 
@@ -854,19 +854,19 @@ ggplot(df2, aes(x = Var1, y = Freq)) +
 
 
 
-<!-- ```{r echo=FALSE} -->
-<!-- library(knitr) -->
-<!-- library(readxl) -->
-<!-- library(dplyr) -->
+```{r echo=FALSE}
+library(knitr)
+library(readxl)
+library(dplyr)
 
 
-<!-- hw <- read_excel("data/Classes_2026.xlsx") -->
+hw <- read_excel("data/Classes_2026_2.xlsx")
 
-<!-- hw <-  -->
-<!--   hw  -->
+hw <-
+  hw
 
 
-<!-- # hw$Final_Summary <- round(hw$Final_Summary) -->
+# hw$Final_Summary <- round(hw$Final_Summary)
 
-<!-- kable(hw) -->
-<!-- ``` -->
+kable(hw)
+```
