@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="03_descriptive_statistics_normal_distribution_files/libs/clipboard/clipboard.min.js"></script>
+<script src="03_descriptive_statistics_normal_distribution_files/libs/quarto-html/tabby.min.js"></script>
+<script src="03_descriptive_statistics_normal_distribution_files/libs/quarto-html/popper.min.js"></script>
+<script src="03_descriptive_statistics_normal_distribution_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="03_descriptive_statistics_normal_distribution_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="03_descriptive_statistics_normal_distribution_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="03_descriptive_statistics_normal_distribution_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <meta name="author" content="Вадим&nbsp;Хайтов">
+  <title>Описательная статистика</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="03_descriptive_statistics_normal_distribution_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="03_descriptive_statistics_normal_distribution_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="03_descriptive_statistics_normal_distribution_files/libs/revealjs/dist/theme/quarto-3aa2d78d6bb45527ab5b44599d96ceb0.css">
+  <link rel="stylesheet" href="assets/my_styles_2026.css">
+  <link href="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-color="#7ea9b9" data-state="inverse" class="quarto-title-block center">
+  <h1 class="title">Описательная статистика</h1>
+  <p class="subtitle">Математические методы в биоллогии</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Вадим&nbsp;Хайтов
+</div>
+        <p class="quarto-title-affiliation">
+            Кафедра Зоологии беспозвоночных, СПбГУ
+          </p>
+    </div>
+</div>
+
+</section>
+<section id="часть-1.-характеризуем-первичные-данные" class="slide level2 center middle inverse">
+<h2>ЧАСТЬ 1. Характеризуем первичные данные</h2>
+</section>
+<section id="с-какими-данными-мы-работаем" class="slide level2">
+<h2>С какими данными мы работаем</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><strong>Генеральная совокупность</strong></p>
+</div><div class="column" style="width:45%;">
+<p><strong>Выборка</strong></p>
+</div></div>
+
+<img data-src="images/population_sample.png" class="r-stretch"><div class="columns">
+<div class="column" style="font-size: 0.8em;">
+<p>Характеризуется <strong>параметрами статистического распределения</strong></p>
+</div><div class="column" style="font-size: 0.8em;">
+<p>Характеризуется <strong>описательными статистиками</strong></p>
+</div></div>
+</section>
+<section id="какие-бывают-данные" class="slide level2 smaller">
+<h2>Какие бывают данные</h2>
+<div class="columns">
+<div class="column" style="width:28%;">
+<p><strong>Категориальные данные</strong></p>
+<p>орёл или решка</p>
+<p>цвет радуги</p>
+</div><div class="column" style="width:28%;">
+<p><strong>Числовые дискретные (счётные)</strong></p>
+<p>оценка за экзамен</p>
+<p>количество пластиковых пипеток в упаковке</p>
+</div><div class="column" style="width:28%;">
+<p><strong>Числовые непрерывные (мерные)</strong></p>
+<p>температура воздуха</p>
+<p>рост</p>
+</div></div>
+</section>
+<section id="характеризуем-данные-через-связки-описательных-статистик" class="slide level2">
+<h2>Характеризуем данные через связки описательных статистик</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="центральные-тенденции-statistics-of-location">Центральные тенденции <br>(Statistics of location)</h3>
+<ul>
+<li><p>Медиана (Median)</p></li>
+<li><p>Среднее значение (Mean)</p></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="меры-разброса-statistics-of-dispersion">Меры разброса <br>(Statistics of dispersion)</h3>
+<ul>
+<li><p>Квантили (Quantiles)</p></li>
+<li><p>Дисперсия (Variance)</p></li>
+<li><p>Стандартное отклонение (Standard Deviation)</p></li>
+</ul>
+</div></div>
+</section>
+<section id="часть-2.-медиана-и-квантили" class="slide level2 center middle inverse">
+<h2>ЧАСТЬ 2. Медиана и квантили</h2>
+</section>
+<section id="медиана" class="slide level2">
+<h2>Медиана</h2>
+<p>Предположим, мы занимаемся селекцией яблонь и хотим охарактеризовать урожай любимой яблони, на которую возлагаем большие надежды.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a>apples <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">7.3</span>, <span class="fl">9.7</span>, <span class="fl">10.1</span>,  <span class="fl">9.5</span>,  <span class="fl">8.0</span>,  <span class="fl">9.2</span>,  <span class="fl">7.9</span>,  <span class="fl">9.1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="медиана-1" class="slide level2">
+<h2>Медиана</h2>
+<p>Наши данные в исходном виде выглядят примерно так:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a>apples</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  7.3  9.7 10.1  9.5  8.0  9.2  7.9  9.1</code></pre>
+</div>
+</div>
+<p><img data-src="images/2.1_apples_mixed.png"></p>
+<p>Чтобы увидеть медиану, мы должны ранжировать, наш вектор по возрастанию:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="fu">sort</span>(apples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  7.3  7.9  8.0  9.1  9.2  9.5  9.7 10.1</code></pre>
+</div>
+</div>
+<p><img data-src="images/2.1_apples_sorted.png"></p>
+</section>
+<section id="медиана-2" class="slide level2 smaller">
+<h2>Медиана</h2>
+<p>В ранжированном ряду медиана расположена так, что слева и справа от нее находится равное число измерений.</p>
+<ul>
+<li>Если <em>n</em> нечетное, то медиана = значение с индексом <span class="math inline">\(\frac{n+1}{2}\)</span>.</li>
+<li>Если <em>n</em> четное, то медиана посередине между <span class="math inline">\(\frac{n}{2}\)</span> и <span class="math inline">\(\frac{n+1}{2}\)</span> значениями.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a><span class="fu">sort</span>(apples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  7.3  7.9  8.0  9.1  9.2  9.5  9.7 10.1</code></pre>
+</div>
+</div>
+<p>Медиана находится в промежутке между значениями 9.1 и 9.2, т.е. 9.15</p>
+
+<img data-src="images/2.1_apples_sorted_2.png" class="r-stretch"><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="fu">median</span>(apples) <span class="co"># Проверим себя</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9.15</code></pre>
+</div>
+</div>
+</section>
+<section id="медиана-устойчива-к-выбросам" class="slide level2">
+<h2>Медиана устойчива к выбросам</h2>
+<p>Представим, что наши измерения пострадали от неаккуратности. Допустим сотрудник, которому мы поручили измерять яблоки, измерил также арбуз и записал этот результат вместе со всеми остальными.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a>apples2 <span class="ot">&lt;-</span> <span class="fu">c</span>(apples, <span class="dv">68</span>) <span class="co"># Создадим вектор с новым значением</span></span>
+<span id="cb10-2"><a href="" aria-label="2"></a><span class="fu">sort</span>(apples2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  7.3  7.9  8.0  9.1  9.2  9.5  9.7 10.1 68.0</code></pre>
+</div>
+</div>
+<p><br> Что станет с медианой? Сильно ли она изменится?</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Было</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a><span class="fu">median</span>(apples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9.15</code></pre>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p>Стало</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a><span class="fu">median</span>(apples2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9.2</code></pre>
+</div>
+</div>
+</div></div>
+</section>
+<section id="медиана-устойчива-к-выбросам-а-среднее-нет" class="slide level2">
+<h2>Медиана устойчива к выбросам, а среднее — нет</h2>
+<p>Давайте для сравнения посмотрим на среднее.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Было</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a><span class="fu">mean</span>(apples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8.85</code></pre>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p>Стало</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="" aria-label="1"></a><span class="fu">mean</span>(apples2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 15.42222</code></pre>
+</div>
+</div>
+</div></div>
+<p><br> Единственное наблюдение-выброс сильно повлияет на величину среднего значения.</p>
+</section>
+<section id="квантили" class="slide level2">
+<h2>Квантили</h2>
+<p>Квантили — это значения, которые делят ряд наблюдений на равные части.</p>
+<p>Они называются по-разному в зависимости от числа частей.</p>
+<p>Примеры квантилей:</p>
+<ul>
+<li>2-квантиль (“два-квантиль”) — <em>медиана</em>;</li>
+<li>4-квантиль (“четыре-квантиль”) — <em>квартиль</em>;</li>
+<li>100-квантиль (“сто-квантиль”) — <em>перцентиль</em>;</li>
+</ul>
+</section>
+<section id="квартили" class="slide level2">
+<h2>Квартили</h2>
+<p>Квартиль — частный случай квантиля.</p>
+<p>Квартили делят распределение на <strong>четыре</strong> равные части, каждая из которых включает по 25% значений.</p>
+<ul>
+<li>I квартиль отсекает 25%.</li>
+<li>II квартиль — 50%. Это медиана.</li>
+<li>III квартиль отсекает 75% значений.</li>
+</ul>
+<p>Квартили можно найти при помощи функции <code>quantile()</code></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="" aria-label="1"></a><span class="fu">quantile</span>(<span class="at">x =</span> apples, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  25%   50%   75% 
+7.975 9.150 9.550 </code></pre>
+</div>
+</div>
+</section>
+<section id="number-summary" class="slide level2">
+<h2>5-number summary</h2>
+<p>Функция <code>quantile(x)</code> без указания значений вероятностей (<code>probs</code>) покажет нам квартили, минимум и максимум.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="" aria-label="1"></a><span class="fu">quantile</span>(apples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    0%    25%    50%    75%   100% 
+ 7.300  7.975  9.150  9.550 10.100 </code></pre>
+</div>
+</div>
+<p>5-number summary — удобное краткое описание данных.</p>
+</section>
+<section id="персентили" class="slide level2">
+<h2>Персентили</h2>
+<p><em>Персентиль</em> — это частный случай квантиля. Всего 99 персентилей, они делят ряд наблюдений на 100 частей.</p>
+<p><br> Ничто не помешает нам узнать, например, какие значения отсекают 10% или 99% значений выборки. Подставим соответствующие аргументы:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="" aria-label="1"></a><span class="fu">quantile</span>(apples, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.99</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   10%    99% 
+ 7.720 10.072 </code></pre>
+</div>
+</div>
+</section>
+<section id="боксплот-5-number-summary-на-графике" class="slide level2 smaller">
+<h2>Боксплот: 5-number summary на графике</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="" aria-label="1"></a><span class="fu">boxplot</span>(apples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/boxplot.plain.1-1.png" width="384"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p>Отложим числа, характеризующие выборку, по оси Y:</p>
+<ul>
+<li>жирная линия — медиана,</li>
+<li>нижняя и верхняя границы “коробки” — это I и III квантили,</li>
+<li>усы — минимум и максимум.</li>
+</ul>
+</div></div>
+</section>
+<section id="подготовим-все-чтобы-построить-график-в-ggplot2" class="slide level2">
+<h2>Подготовим все, чтобы построить график в ggplot2</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="" aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb27-2"><a href="" aria-label="2"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span>
+<span id="cb27-3"><a href="" aria-label="3"></a></span>
+<span id="cb27-4"><a href="" aria-label="4"></a>apple_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">diameter =</span> apples)</span>
+<span id="cb27-5"><a href="" aria-label="5"></a><span class="fu">head</span>(apple_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  diameter
+1      7.3
+2      9.7
+3     10.1
+4      9.5
+5      8.0
+6      9.2</code></pre>
+</div>
+</div>
+</section>
+<section id="боксплот-можно-построить-при-помощи-geom_boxplot" class="slide level2 smaller">
+<h2>Боксплот можно построить при помощи <code>geom_boxplot()</code></h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="" aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> apple_data) <span class="sc">+</span> </span>
+<span id="cb29-2"><a href="" aria-label="2"></a>  <span class="fu">geom_boxplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> diameter))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><code>x</code> — категория (переменная или текстовое обозначение)</li>
+<li><code>y</code> — зависимая переменная</li>
+</ul>
+<p>Расстояние между I и III квартилями (высота “коробки”) называется <em>интерквартильное расстояние</em> (<em>IQR</em>)</p>
+<p>Усы в <code>ggplot2</code> отражают 1.5 <em>IQR</em></p>
+</div><div class="column" style="width:40%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-16-1.png" class="quarto-figure quarto-figure-center" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="выбросы-outliers" class="slide level2">
+<h2>Выбросы (Outliers)</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p>Если в выборке есть выбросы (значения, отстоящие от границ “коробки” больше чем на 1.5 интерквартильных расстояния), то они будут изображены отдельными точками.</p>
+</div><div class="column" style="width:40%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-17-1.png" class="quarto-figure quarto-figure-center" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section>
+<section id="case-study-диатомовые-водоросли-в-желудках-фильтраторов" class="title-slide slide level1 center">
+<h1>Case study: диатомовые водоросли в желудках фильтраторов</h1>
+
+</section>
+<section id="самостоятельная-работа" class="slide level2 smaller">
+<h2>Самостоятельная работа</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>В морских сообществах встречаются два вида фильтраторов, один из которых любит селиться прямо на поверхности тела другого.</p>
+<p><em>Tegella armifera</em> — это вид-хозяин. Он может жить как сам по себе, так и вместе с симбионтом.</p>
+<p><em>Loxosomella nordgardi</em> — вид-симбионт. Он практически никогда не встречается в одиночестве.</p>
+<p><br></p>
+<p>Данные: Юта Тамберг</p>
+</div><div class="column" style="width:50%;">
+<p><img data-src="images/2.1_bryozoa.png"></p>
+</div></div>
+</section>
+<section id="case-study-диатомовые-водоросли-в-желудках-фильтраторов-1" class="slide level2 smaller">
+<h2>Case study: диатомовые водоросли в желудках фильтраторов</h2>
+<p>В файле <code>diatome_count.csv</code> дано количество диатомовых водорослей в желудках этих животных. Прочитаем эти данные и посмотрим на них:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="" aria-label="1"></a>diatoms <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">"data/diatome_count.csv"</span>, </span>
+<span id="cb30-2"><a href="" aria-label="2"></a>                      <span class="at">header =</span> <span class="cn">TRUE</span>, <span class="at">sep =</span> <span class="st">"</span><span class="sc">\t</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>В таблице 2 переменные:</p>
+<ul>
+<li><code>sp</code> — вид,</li>
+<li><code>count</code> — число водорослей в желудке.</li>
+</ul>
+<p>В переменной <code>sp</code> есть три варианта значений:</p>
+<ul>
+<li>“host_free” — хозяин без симбионта,</li>
+<li>“host_symbiont” — хозяин с симбионтом,</li>
+<li>“symbiont” — симбионт.</li>
+</ul>
+</section>
+<section id="все-ли-правильно-открылось" class="slide level2">
+<h2>Все ли правильно открылось?</h2>
+<p>Смотрим первые несколько строк:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="" aria-label="1"></a><span class="fu">head</span>(diatoms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         sp count
+1 host_free    10
+2 host_free     0
+3 host_free     1
+4 host_free     0
+5 host_free     2
+6 host_free     0</code></pre>
+</div>
+</div>
+<p>Смотрим структуру:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="" aria-label="1"></a><span class="fu">str</span>(diatoms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   162 obs. of  2 variables:
+ $ sp   : chr  "host_free" "host_free" "host_free" "host_free" ...
+ $ count: int  10 0 1 0 2 0 1 0 8 0 ...</code></pre>
+</div>
+</div>
+</section>
+<section id="есть-ли-пропущенные-значения" class="slide level2">
+<h2>Есть ли пропущенные значения?</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="" aria-label="1"></a><span class="fu">sum</span>(<span class="sc">!</span> <span class="fu">complete.cases</span>(diatoms))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+</div>
+<p>Что это за случаи?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="" aria-label="1"></a>diatoms[<span class="sc">!</span><span class="fu">complete.cases</span>(diatoms), ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           sp count
+54  host_free    NA
+159  symbiont    NA
+160  symbiont    NA
+161  symbiont    NA
+162  symbiont    NA</code></pre>
+</div>
+</div>
+</section>
+<section id="задание-1" class="slide level2">
+<h2>Задание 1</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>         sp count
+1 host_free    10
+2 host_free     0
+3 host_free     1
+4 host_free     0
+5 host_free     2
+6 host_free     0</code></pre>
+</div>
+</div>
+<p>Ваша задача рассчитать 5-number summary для количества диатомовых в желудках хозяев и симбионтов (всех трех категорий).</p>
+</section>
+<section id="решение" class="slide level2">
+<h2>Решение</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="" aria-label="1"></a><span class="co"># 5-number summary для хозяев без симбионтов</span></span>
+<span id="cb40-2"><a href="" aria-label="2"></a>host_f <span class="ot">&lt;-</span> diatoms<span class="sc">$</span>count[diatoms<span class="sc">$</span>sp <span class="sc">==</span> <span class="st">"host_free"</span>]</span>
+<span id="cb40-3"><a href="" aria-label="3"></a><span class="fu">quantile</span>(host_f, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  0%  25%  50%  75% 100% 
+   0    1    4    8   12 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="" aria-label="1"></a><span class="co"># Для хозяев с симбионтами</span></span>
+<span id="cb42-2"><a href="" aria-label="2"></a>host_s <span class="ot">&lt;-</span> diatoms<span class="sc">$</span>count [diatoms<span class="sc">$</span>sp <span class="sc">==</span> <span class="st">"host_symbiont"</span>]</span>
+<span id="cb42-3"><a href="" aria-label="3"></a><span class="fu">quantile</span>(host_s, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   0%   25%   50%   75%  100% 
+ 0.00  0.25  4.50  8.00 20.00 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="" aria-label="1"></a><span class="co"># Для одиноких симбионтов</span></span>
+<span id="cb44-2"><a href="" aria-label="2"></a>symbiont <span class="ot">&lt;-</span> diatoms<span class="sc">$</span>count [diatoms<span class="sc">$</span>sp <span class="sc">==</span> <span class="st">"symbiont"</span>]</span>
+<span id="cb44-3"><a href="" aria-label="3"></a><span class="fu">quantile</span>(symbiont, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  0%  25%  50%  75% 100% 
+   0    0    1    2    7 </code></pre>
+</div>
+</div>
+</section>
+<section id="решение-более-сложный-но-краткий-способ" class="slide level2 smaller">
+<h2>Решение (более сложный, но краткий способ)</h2>
+<p><code>tapply()</code> — одна из функций семейства <code>*pply()</code>.</p>
+<h3 id="split-apply-combine">split — apply — combine</h3>
+<p>Функция <code>tapply()</code> берет вектор <code>X</code> и…</p>
+<ul>
+<li>делит (split) его на части по значениям в векторе <code>INDEX</code></li>
+<li>применяет (apply) к каждой части функцию <code>FUN</code></li>
+<li>соединяет (combine) результаты в одно целое в зависимости от их свойств</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="" aria-label="1"></a><span class="fu">tapply</span>(<span class="at">X =</span> diatoms<span class="sc">$</span>count, <span class="at">INDEX =</span> diatoms<span class="sc">$</span>sp, <span class="at">FUN =</span> quantile, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$host_free
+  0%  25%  50%  75% 100% 
+   0    1    4    8   12 
+
+$host_symbiont
+   0%   25%   50%   75%  100% 
+ 0.00  0.25  4.50  8.00 20.00 
+
+$symbiont
+  0%  25%  50%  75% 100% 
+   0    0    1    2    7 </code></pre>
+</div>
+</div>
+</section>
+<section id="современный-способ" class="slide level2">
+<h2>Современный способ</h2>
+<p>Конвейерная обработка данных</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="" aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb48-2"><a href="" aria-label="2"></a></span>
+<span id="cb48-3"><a href="" aria-label="3"></a>diatoms <span class="sc">%&gt;%</span></span>
+<span id="cb48-4"><a href="" aria-label="4"></a>  <span class="fu">group_by</span>(sp) <span class="sc">%&gt;%</span></span>
+<span id="cb48-5"><a href="" aria-label="5"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb48-6"><a href="" aria-label="6"></a>    <span class="at">Min_q0    =</span> <span class="fu">quantile</span>(count, <span class="at">probs =</span> <span class="dv">0</span>,    <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb48-7"><a href="" aria-label="7"></a>    <span class="at">q25   =</span> <span class="fu">quantile</span>(count, <span class="at">probs =</span> <span class="fl">0.25</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb48-8"><a href="" aria-label="8"></a>    <span class="at">q50   =</span> <span class="fu">quantile</span>(count, <span class="at">probs =</span> <span class="fl">0.50</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb48-9"><a href="" aria-label="9"></a>    <span class="at">q75   =</span> <span class="fu">quantile</span>(count, <span class="at">probs =</span> <span class="fl">0.75</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb48-10"><a href="" aria-label="10"></a>    <span class="at">Max_q100  =</span> <span class="fu">quantile</span>(count, <span class="at">probs =</span> <span class="dv">1</span>,    <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb48-11"><a href="" aria-label="11"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 6
+  sp            Min_q0   q25   q50   q75 Max_q100
+  &lt;chr&gt;          &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
+1 host_free          0  1      4       8       12
+2 host_symbiont      0  0.25   4.5     8       20
+3 symbiont           0  0      1       2        7</code></pre>
+</div>
+</div>
+</section>
+<section id="еще-более-рациональный-способ-dplyr-версии-1.1.0" class="slide level2 smaller">
+<h2>Еще более рациональный способ (dplyr версии ≥ 1.1.0)</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="" aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb50-2"><a href="" aria-label="2"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb50-3"><a href="" aria-label="3"></a></span>
+<span id="cb50-4"><a href="" aria-label="4"></a>diatoms <span class="sc">%&gt;%</span></span>
+<span id="cb50-5"><a href="" aria-label="5"></a>  <span class="fu">group_by</span>(sp) <span class="sc">%&gt;%</span></span>
+<span id="cb50-6"><a href="" aria-label="6"></a>  <span class="fu">reframe</span>(</span>
+<span id="cb50-7"><a href="" aria-label="7"></a>    <span class="at">quantile =</span> <span class="fu">names</span>(<span class="fu">quantile</span>(count, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb50-8"><a href="" aria-label="8"></a>    <span class="at">value    =</span> <span class="fu">quantile</span>(count, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb50-9"><a href="" aria-label="9"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 15 × 3
+   sp            quantile value
+   &lt;chr&gt;         &lt;chr&gt;    &lt;dbl&gt;
+ 1 host_free     0%        0   
+ 2 host_free     25%       1   
+ 3 host_free     50%       4   
+ 4 host_free     75%       8   
+ 5 host_free     100%     12   
+ 6 host_symbiont 0%        0   
+ 7 host_symbiont 25%       0.25
+ 8 host_symbiont 50%       4.5 
+ 9 host_symbiont 75%       8   
+10 host_symbiont 100%     20   
+11 symbiont      0%        0   
+12 symbiont      25%       0   
+13 symbiont      50%       1   
+14 symbiont      75%       2   
+15 symbiont      100%      7   </code></pre>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p>Обратите внимание, что на выходе получаем “длинный” формат.</p>
+</div></div>
+</section>
+<section id="переводим-в-широкий-формат" class="slide level2">
+<h2>Переводим в широкий формат</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="" aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb52-2"><a href="" aria-label="2"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb52-3"><a href="" aria-label="3"></a></span>
+<span id="cb52-4"><a href="" aria-label="4"></a>diatoms <span class="sc">%&gt;%</span></span>
+<span id="cb52-5"><a href="" aria-label="5"></a>  <span class="fu">group_by</span>(sp) <span class="sc">%&gt;%</span></span>
+<span id="cb52-6"><a href="" aria-label="6"></a>  <span class="fu">reframe</span>(</span>
+<span id="cb52-7"><a href="" aria-label="7"></a>    <span class="at">quantile =</span> <span class="fu">names</span>(<span class="fu">quantile</span>(count, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb52-8"><a href="" aria-label="8"></a>    <span class="at">value    =</span> <span class="fu">quantile</span>(count, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb52-9"><a href="" aria-label="9"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb52-10"><a href="" aria-label="10"></a>  <span class="fu">pivot_wider</span>(</span>
+<span id="cb52-11"><a href="" aria-label="11"></a>    <span class="at">names_from  =</span> quantile,</span>
+<span id="cb52-12"><a href="" aria-label="12"></a>    <span class="at">values_from =</span> value</span>
+<span id="cb52-13"><a href="" aria-label="13"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 6
+  sp             `0%` `25%` `50%` `75%` `100%`
+  &lt;chr&gt;         &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;
+1 host_free         0  1      4       8     12
+2 host_symbiont     0  0.25   4.5     8     20
+3 symbiont          0  0      1       2      7</code></pre>
+</div>
+</div>
+</section>
+<section id="боксплоты-в-ggplot2" class="slide level2">
+<h2>Боксплоты в ggplot2</h2>
+<p>Формат данных несколько сложен для человеческого глаза, зато очень подходит для ggplot.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="" aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> diatoms, <span class="fu">aes</span>(<span class="at">y =</span> count, <span class="at">x =</span> sp)) <span class="sc">+</span> <span class="fu">geom_boxplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/boxplot.ggplot.diatoms-1.png" width="672" class="r-stretch"></section>
+<section id="медиана-и-квартили-непараметрические-характеристики-выборки" class="slide level2 smaller">
+<h2>Медиана и квартили: непараметрические характеристики выборки</h2>
+<ul>
+<li><p>Главный плюс (но так же и минус) связки медиана + квартили это ее независимость от формы распределения.</p></li>
+<li><p>Будь оно симметричным или с хвостом, 5-number summary опишет, а боксплот нарисует его с минимумом искажений.</p></li>
+<li><p>Но бывают случаи, когда приходится применять более специальные, но и более информативные характеристики.</p></li>
+</ul>
+</section>
+<section id="часть-3.-нормальное-распределение-первое-знакомство" class="slide level2 center middle inverse">
+<h2>ЧАСТЬ 3. Нормальное распределение — первое знакомство</h2>
+</section>
+<section id="все-распределения-равны-но-некоторые-равнее" class="slide level2 smaller">
+<h2>Все распределения равны, но некоторые равнее</h2>
+<p>Это непрерывное распределение, получаемое из мерных данных. Однако многие распределения других типов тоже могут приближаться к нормальному.</p>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/ND.1-1.png" class="quarto-figure quarto-figure-center r-stretch" width="528"><p><strong>Внимание!</strong> Далеко не все типы данных могут быть описаны с помощью модели нормального распределения.</p>
+</section>
+<section id="относительная-частота-и-плотность-вероятности" class="slide level2 smaller">
+<h2>Относительная частота и плотность вероятности</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/ND.2-1.png" width="384"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:60%;">
+<p>На оси Y может быть отложена относительная частота значений Х в эмпирическом распределении, или вероятность из теоретического распределения.</p>
+<p>На оси Х отложены значения Х в интервале от 0 до 20, в действительности же кривая простирается от <span class="math inline">\(-\infty\)</span> до <span class="math inline">\(+\infty\)</span></p>
+<p>Площадь под кривой = 1. Интегрируя кривую на промежутке <span class="math inline">\((k,..,l)\)</span>, можно узнать вероятность встречи значений в этом промежутке <span class="math inline">\((x_k,...x_l)\)</span>.</p>
+<p>Но нельзя рассчитать вероятность одного значения <span class="math inline">\(X = x_k\)</span>, так как это точка, и под ней нет площади.</p>
+</div></div>
+</section>
+<section id="приятные-особенности-нормального-распределения" class="slide level2 smaller">
+<h2>Приятные особенности нормального распределения</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Нормальных кривых бесконечно много, и их описывает формула всего с двумя параметрами <span class="math inline">\(\mu\)</span> и <span class="math inline">\(\sigma\)</span>.</p>
+<p><span class="math display">\[f(x) = \frac {1}{\sigma \sqrt{2 \pi}}\, e^{-\cfrac{(x-\mu)^2}{2\sigma^2}}\]</span></p>
+<ul>
+<li><span class="math inline">\(\mu\)</span> — среднее,</li>
+<li><span class="math inline">\(\sigma\)</span> — стандартное отклонение.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><img data-src="images/Gauss.png" style="width:150.0%"></p>
+<!-- ```{r echo=FALSE} -->
+<!-- #| fig-width: 15 -->
+<!-- #| fig-align: center -->
+<!-- include_graphics("images/Gauss.png") -->
+<!-- ``` -->
+<!-- ![](images/Gauss.png) -->
+</div></div>
+<p>Достаточно знать значения этих двух параметров, чтобы восстановить или <em>смоделировать</em> любое нормальное распределение. И наоборот, если данные в выборке распределены нормально, то мы можем оценить параметры этого распределения.</p>
+</section>
+<section id="часть-4.-среднее-и-стандартное-отклонение" class="slide level2 center middle inverse">
+<h2>ЧАСТЬ 4. Среднее и стандартное отклонение</h2>
+</section>
+<section id="центральная-тенденция" class="slide level2">
+<h2>Центральная тенденция</h2>
+<h3 id="среднее-арифметическое">Среднее арифметическое</h3>
+<p><span class="math display">\[\bar{x}=\frac{\sum{x_i}}{n}\]</span></p>
+<p>Рассчитаем вручную и проверим:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="" aria-label="1"></a><span class="fu">sum</span>(apples) <span class="sc">/</span> <span class="fu">length</span>(apples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8.85</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="" aria-label="1"></a><span class="fu">mean</span>(apples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8.85</code></pre>
+</div>
+</div>
+</section>
+<section id="как-оценить-разброс-значений" class="slide level2">
+<h2>Как оценить разброс значений?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="девиата-отклонение">Девиата (отклонение)</h3>
+<p>— это разность между значением вариаты (измерения) и средним:</p>
+<p><span class="math display">\[x_i - \bar{x}\]</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="" aria-label="1"></a>raw_deviates <span class="ot">&lt;-</span> apples <span class="sc">-</span> <span class="fu">mean</span>(apples)</span>
+<span id="cb59-2"><a href="" aria-label="2"></a>raw_deviates</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -1.55  0.85  1.25  0.65 -0.85  0.35 -0.95  0.25</code></pre>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-30-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="меры-разброса" class="slide level2 smaller">
+<h2>Меры разброса</h2>
+<h3 id="девиаты-не-годятся-как-мера-разброса">Девиаты не годятся как мера разброса</h3>
+<p>К сожалению, мы не можем просто сложить все значения девиат и поделить их на объем выборки. Сумма девиат всегда будет равна нулю.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="" aria-label="1"></a><span class="fu">round</span>(<span class="fu">sum</span>(raw_deviates))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<p><span class="math display">\[\begin{aligned}
+\sum{(x_i - \bar{x})} &amp;= \sum x_i - \sum \bar x = \\
+&amp;= \sum x_i - n \bar x = \\
+&amp;= \sum x_i - n \cfrac{\sum x_i}{n} = 0
+\end{aligned}\]</span></p>
+</section>
+<section id="меры-разброса-1" class="slide level2">
+<h2>Меры разброса</h2>
+<h3 id="сумма-квадратов-ss-sum-of-squares">Сумма квадратов = SS, Sum of Squares</h3>
+<p>Избавиться от знака девиаты можно, возведя значение в квадрат.</p>
+<p><span class="math display">\[SS = \sum{{(x_i - \bar{x})}^2} \ne 0\]</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="" aria-label="1"></a><span class="fu">sum</span>(raw_deviates<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Но на что разделить <span class="math inline">\(SS\)</span>, чтобы получить меру <strong>усредненного</strong> отклонения значений от среднего?</p>
+</section>
+<section id="меры-разброса-2" class="slide level2">
+<h2>Меры разброса</h2>
+<h3 id="как-усреднить-отклонения-от-среднего-значения">Как усреднить отклонения от среднего значения?</h3>
+<p>Мы не можем делить на <span class="math inline">\(n\)</span>, поскольку отклонения от среднего <span class="math inline">\(x_i - \bar x\)</span> не будут независимы.</p>
+<p>Что это значит? Сумма отклонений всегда равна нулю <span class="math inline">\(\sum{(x_i - \bar{x})} = 0\)</span>.<br>
+Поэтому, если мы знаем <span class="math inline">\(\bar x\)</span> и <span class="math inline">\(n - 1\)</span> отклонений, то всегда сможем точно вычислить последнее отклонение.</p>
+<p><br></p>
+<p><span class="math inline">\([n - 1]\)</span> — это число независимых значений (число степеней свободы — <strong>degrees of freedom</strong>).</p>
+<!-- ## Более строгое объяснение -->
+<!-- Мы хотим охарактеризовать парметр $\sigma^2$ через $\sum (x_i - \bar{x})^2$ -->
+<!-- тогда -->
+<!-- $$ -->
+<!-- E\left[\frac{\sum (x_i - \bar{x})^2}{n}\right] = \sigma^2 \cdot \frac{n-1}{n} -->
+<!-- $$ -->
+<!-- Получаем смещенную оценку -->
+<!-- ## Несмещенная оценка -->
+<!-- $$ -->
+<!-- E\left[\frac{SS}{n-1}\right] = \frac{\sigma^2 (n-1)}{n-1} = \sigma^2 -->
+<!-- $$ -->
+<!-- Поэтому при усреднении $SS$ нам надо делить на $n-1$ -->
+<!-- $$ -->
+<!-- \frac{SS}{n} \cdot \frac{n}{n-1} = \frac{SS}{n-1} -->
+<!-- $$ -->
+</section>
+<section id="меры-разброса-3" class="slide level2">
+<h2>Меры разброса</h2>
+<h3 id="дисперсия-ms-mean-square-variance">Дисперсия = MS, Mean Square, Variance</h3>
+<p>Если мы теперь поделим сумму квадратов на объем выборки минус 1, то получим дисперсию по этой выборке.</p>
+<p><span class="math display">\[s^2=\frac{\sum{(x_i - \bar{x})^2}}{n - 1}= \frac{SS}{n - 1}\]</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="" aria-label="1"></a><span class="fu">sum</span>(raw_deviates<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (<span class="fu">length</span>(apples) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb64-2"><a href="" aria-label="2"></a><span class="fu">var</span>(apples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Дисперсию не получится нарисовать на графике, т.к. там используются не отклонения, а их квадраты.</p>
+</section>
+<section id="меры-разброса-4" class="slide level2 smaller">
+<h2>Меры разброса</h2>
+<h3 id="среднеквадратичноестандартное-отклонение-standard-deviation">Среднеквадратичное/стандартное отклонение = Standard Deviation</h3>
+<p>Квадратный корень из дисперсии позволит вернуться к исходным единицам измерения</p>
+<p><span class="math display">\[s = \sqrt{s^2} = \sqrt{\frac{\sum{(x_i - \bar{x})^2}}{n - 1}} = SD\]</span></p>
+<p>Стандартное отклонение — это средняя величина отклонения, и ее уже можно изобразить на графике.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="" aria-label="1"></a><span class="fu">sqrt</span>(<span class="fu">sum</span>(raw_deviates<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (<span class="fu">length</span>(apples) <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb65-2"><a href="" aria-label="2"></a><span class="fu">sd</span>(apples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="среднее-и-стандартное-отклонение-при-помощи-stat_summary" class="slide level2 smaller">
+<h2>Среднее и стандартное отклонение при помощи <code>stat_summary()</code></h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<p><code>stat_summary()</code> использует <code>geom_pointrange()</code><br>
+точка — среднее, усы изображают <span class="math inline">\(\pm\)</span> стандартное отклонение</p>
+<p><code>mean_sdl()</code> рассчитывает координаты точки и усов, ее аргумент <code>mult = 1</code> показывает, сколько стандартных отклонений отложить</p>
+</div><div class="column" style="width:66%;">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="" aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> apple_data) <span class="sc">+</span> </span>
+<span id="cb66-2"><a href="" aria-label="2"></a>  <span class="fu">stat_summary</span>(<span class="at">geom =</span> <span class="st">'pointrange'</span>, <span class="at">fun.data =</span> mean_sdl, </span>
+<span id="cb66-3"><a href="" aria-label="3"></a>               <span class="at">fun.args =</span> <span class="fu">list</span>(<span class="at">mult =</span> <span class="dv">1</span>),</span>
+<span id="cb66-4"><a href="" aria-label="4"></a>               <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">'Среднее </span><span class="sc">\n</span><span class="st">и стандартное отклонение'</span>, </span>
+<span id="cb66-5"><a href="" aria-label="5"></a>                   <span class="at">y =</span> diameter))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-35-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="особенности-применения-связки-mean-sd" class="slide level2">
+<h2>Особенности применения связки mean-sd</h2>
+<ul>
+<li><p>только вместе,</p></li>
+<li><p>чувствительны к выбросам,</p></li>
+<li><p>плохо работают с несимметричными распределениями.</p></li>
+</ul>
+<!-- --- -->
+<!-- ## Сравните разброс (стандартное отклонение) в выборках -->
+<!-- ```{r sd_compare1, echo=FALSE, purl=FALSE, fig.width=9, fig.height = 6, warning=FALSE, message=FALSE} -->
+<!-- set.seed(999) -->
+<!-- y1 <- rnorm(500, 10, 4) -->
+<!-- y2 <- rnorm(500, 10, 1) -->
+<!-- y3 <- rnorm(500, 10, 0.01) -->
+<!-- y4 <- runif(500, -1, 21) -->
+<!-- y5 <- 2 * rf(500, 5, 5) -->
+<!-- y6 <- c(rnorm(250, mean = 1, sd = 0.1), rnorm(250, 19, 0.1)) -->
+<!-- sd_compare <- data.frame(y1, y2, y3, y4, y5, y6) -->
+<!-- gy1 <- ggplot(sd_compare, aes(x = y1)) + geom_histogram(fill = "steelblue", color = "grey20") +  geom_vline (xintercept = 10, color = "red", linetype = "dashed", size = 1.5) + scale_x_continuous(limits = c(0,20)) + labs(x = "Distribution 1") -->
+<!-- gy2 <- ggplot(sd_compare, aes(x = y2)) + geom_histogram(fill = "steelblue", color = "grey20") +  geom_vline (xintercept = 10, color = "red", linetype = "dashed", size = 1.5) + scale_x_continuous(limits = c(0,20))  + labs(x = "Distribution 2") -->
+<!-- gy3 <- ggplot(sd_compare, aes(x = y3)) + geom_histogram(fill = "steelblue", color = "grey20") +  geom_vline (xintercept = 10, color = "red", linetype = "dashed", size = 1.5) + scale_x_continuous(limits = c(0,20))  + labs(x = "Distribution 3") -->
+<!-- gy4 <- ggplot(sd_compare, aes(x = y4)) + geom_histogram(fill = "steelblue", color = "grey20") +  geom_vline (xintercept = 10, color = "red", linetype = "dashed", size = 1.5) + scale_x_continuous(limits = c(0,20))  + labs(x = "Distribution 4") -->
+<!-- gy5 <- ggplot(sd_compare, aes(x = y5)) + geom_histogram(fill = "steelblue", color = "grey20") +  geom_vline (xintercept = mean(y5), color = "red", linetype = "dashed", size = 1.5) + scale_x_continuous(limits = c(0,20))  + labs(x = "Distribution 5") -->
+<!-- gy6 <- ggplot(sd_compare, aes(x = y6)) + geom_histogram(fill = "steelblue", color = "grey20") +  geom_vline (xintercept = 10, color = "red", linetype = "dashed", size = 1.5) + scale_x_continuous(limits = c(0,20))  + labs(x = "Distribution 6") -->
+<!-- grid.arrange(arrangeGrob(gy1, gy2, gy3, ncol = 1), arrangeGrob(gy4, gy5, gy6, ncol = 1), ncol = 2) -->
+<!-- ``` -->
+<!-- --- -->
+<!-- ## Проверим себя -->
+<!-- ```{r sd_compare2, echo=FALSE, purl=FALSE, fig.width=9, fig.height = 6, warning=FALSE, message=FALSE} -->
+<!-- gy1a <- gy1 + labs(x = round(sd(y1), 1)) -->
+<!-- gy2a <- gy2  + labs(x = round(sd(y2), 1)) -->
+<!-- gy3a <- gy3  + labs(x = round(sd(y3), 2)) -->
+<!-- gy4a <- gy4  + labs(x = round(sd(y4), 1)) -->
+<!-- gy5a <- gy5  + labs(x = round(sd(y5), 1)) -->
+<!-- gy6a <- gy6  + labs(x = round(sd(y6), 1)) -->
+<!-- grid.arrange(arrangeGrob(gy1a, gy2a, gy3a, ncol = 1), arrangeGrob(gy4a, gy5a, gy6a, ncol = 1), ncol = 2) -->
+<!-- ``` -->
+<!-- --- -->
+<!-- ## Задание 2 -->
+<!-- Из 5 положительных чисел создайте выборку со средним = 10 и медианой = 7 -->
+<!-- --- -->
+<!-- ## Решение -->
+<!-- В выборке с медианой = 7 и n = 5, мы точно знаем: __(а)__ одно из значений должно быть равно 7, __(б)__ два значения должны быть меньше, и два --- больше 7. -->
+<!-- Создадим вектор, в котором одно значение задано, а три других просто придумаем: -->
+<!-- ```{r purl=FALSE} -->
+<!-- example <- c(2, 5, 7, 10) -->
+<!-- ``` -->
+<!-- Среднее это сумма всех значений выборки, поделенная на ее объем. Умножив среднее на 5 получим сумму всех значений. -->
+<!-- Определим недостающее и проверим себя: -->
+<!-- ```{r purl=FALSE} -->
+<!-- 10 * 5 - sum(example) -->
+<!-- example <- c(2, 5, 7, 10, 26) #перезапишем вектор -->
+<!-- mean(example) -->
+<!-- ``` -->
+<!-- --- -->
+</section>
+<section id="как-соотносятся-разные-способы-оценки-центральной-тенденции-и-размаха-в-выборке" class="slide level2">
+<h2>Как соотносятся разные способы оценки центральной тенденции и размаха в выборке?</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="" aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> apple_data) <span class="sc">+</span> </span>
+<span id="cb67-2"><a href="" aria-label="2"></a>  <span class="fu">geom_boxplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="st">'Медиана </span><span class="sc">\n</span><span class="st">и квантили'</span>, <span class="at">y =</span> apples)) <span class="sc">+</span></span>
+<span id="cb67-3"><a href="" aria-label="3"></a>  <span class="fu">stat_summary</span>(<span class="at">geom =</span> <span class="st">'pointrange'</span>, <span class="at">fun.data =</span> mean_sdl, </span>
+<span id="cb67-4"><a href="" aria-label="4"></a>               <span class="at">fun.args =</span> <span class="fu">list</span>(<span class="at">mult =</span> <span class="dv">1</span>), </span>
+<span id="cb67-5"><a href="" aria-label="5"></a>               <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">'Среднее </span><span class="sc">\n</span><span class="st">и стандартное отклонение'</span>, <span class="at">y =</span> diameter))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-36-1.png" width="672" class="r-stretch"><p>Медиана и среднее дают сходные результаты, если выборка не содержит выбросов (сильно отличающихся от других наблюдений).</p>
+</section>
+<section id="часть-5.-свойства-нормального-распределения" class="slide level2 center middle inverse">
+<h2>ЧАСТЬ 5. Свойства нормального распределения</h2>
+</section>
+<section id="нормальное-распределение" class="slide level2 smaller">
+<h2>Нормальное распределение</h2>
+<div class="columns">
+<div class="column" style="width:66%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/g-norm-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:33%;">
+<ul>
+<li>симметричное</li>
+<li>унимодальное</li>
+<li>непрерывное</li>
+</ul>
+<p><img data-src="images/Gauss.png"></p>
+</div></div>
+<div class="column" style="width:66%;">
+<p><span class="math display">\[f(x) = \cfrac {1}{\sigma \sqrt{2 \pi}} \; e^{- \: \cfrac{(x-\mu)^2}{2\sigma^2}}\]</span> - <span class="math inline">\(\mu\)</span> — среднее значение<br>
+- <span class="math inline">\(\sigma\)</span> — стандартное отклонение<br>
+- Это кратко записывается как <span class="math inline">\(x \sim N(\mu, \sigma)\)</span>.</p>
+</div></section>
+<section id="вероятности-это-площади-под-кривой-распределения" class="slide level2">
+<h2>Вероятности — это площади под кривой распределения</h2>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/g-norm-interval-1.png" width="672" class="r-stretch"><p><span class="math inline">\(-\infty &lt; x &lt; +\infty\)</span>.</p>
+<p>Площадь под всей кривой <span class="math inline">\(= 1\)</span>.</p>
+<p>Вероятность встречи значений из определенного промежутка можно узнать, проинтегрировав функцию распределения.</p>
+</section>
+<section id="эмпирическое-правило-нормального-распределения" class="slide level2">
+<h2>Эмпирическое правило нормального распределения</h2>
+<div class="center">
+<p><img data-src="images/emp_rule_Normal_Distribution_2.svg" style="width:80.0%"></p>
+</div>
+<ul>
+<li>68% значений находятся в пределах 1 стандартного отклонения <span class="math inline">\(\sigma\)</span></li>
+<li>95% значений — в пределах 2 <span class="math inline">\(\sigma\)</span></li>
+<li>99.7% значений — в пределах 3 <span class="math inline">\(\sigma\)</span></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="стандартное-нормальное-распределение" class="title-slide slide level1 center">
+<h1>Стандартное нормальное распределение</h1>
+<!-- ```{r echo=FALSE, purl=FALSE} -->
+<!-- ggplot(data = data.frame(x = -3.5:3.5), aes(x = x)) + -->
+<!--   stat_function(fun = dnorm, args = list(mean = 0, sd = 1),  -->
+<!--                 colour = 'red3', size = 1) + -->
+<!--   scale_x_continuous(breaks = -3:3) + -->
+<!--   labs(x = 'z', y = 'Плотность вероятности') -->
+<!-- ``` -->
+<!-- $$N(0, 1)$$ -->
+</section>
+<section id="проблема-разные-шкалы-разные-распределения" class="slide level2">
+<h2>Проблема: разные шкалы — разные распределения</h2>
+<p>Представьте, что мы измеряем две разные величины:</p>
+<ul>
+<li><strong>Рост</strong> студентов (см): среднее ≈ 170, SD ≈ 10</li>
+<li><strong>Время реакции</strong> (мс): среднее ≈ 250, SD ≈ 40</li>
+</ul>
+<div class="fragment">
+<p><strong>Вопрос:</strong> студент с ростом 180 см и студент со временем реакции 290 мс — кто из них «более необычный»?</p>
+</div>
+<div class="fragment">
+<p>Напрямую сравнить нельзя: шкалы разные, средние разные, разброс разный. Нужна <strong>общая мера положения</strong> наблюдения относительно своего распределения.</p>
+</div>
+</section>
+<section id="идея-стандартизации-перевести-всё-в-единые-единицы" class="slide level2">
+<h2>Идея стандартизации: перевести всё в единые единицы</h2>
+<p>Стандартизация — это преобразование, которое:</p>
+<ul>
+<li><strong>центрирует</strong> данные (вычитает среднее),</li>
+<li><strong>масштабирует</strong> их (делит на стандартное отклонение).</li>
+</ul>
+<p><span class="math display">\[
+z = \frac{x - \mu}{\sigma}
+\]</span></p>
+<div class="fragment">
+<p>Полученная величина <span class="math inline">\(z\)</span> называется <strong>z-оценкой</strong> (z-score) или <strong>стандартизованным значением</strong>.</p>
+<ul>
+<li><span class="math inline">\(z = 0\)</span> — наблюдение равно среднему,</li>
+<li><span class="math inline">\(z = 1\)</span> — на одно SD выше среднего,</li>
+<li><span class="math inline">\(z = -2\)</span> — на два SD ниже среднего.</li>
+</ul>
+</div>
+</section>
+<section id="что-даёт-стандартизация" class="slide level2">
+<h2>Что даёт стандартизация</h2>
+<p>После стандартизации <strong>любое</strong> нормальное распределение превращается в <strong>стандартное нормальное</strong>:</p>
+<p><span class="math display">\[
+z \sim N(0, 1)
+\]</span></p>
+<div class="fragment">
+<p>Теперь все наблюдения из разных шкал можно сравнивать напрямую:</p>
+<ul>
+<li>Рост 180 см при <span class="math inline">\(\mu = 170\)</span>, <span class="math inline">\(\sigma = 10\)</span>: <span class="math inline">\(z = (180 - 170)/10 = 1.0\)</span></li>
+<li>Время реакции 290 мс при <span class="math inline">\(\mu = 250\)</span>, <span class="math inline">\(\sigma = 40\)</span>: <span class="math inline">\(z = (290 - 250)/40 = 1.0\)</span></li>
+</ul>
+<p>Оба наблюдения отстоят от своего среднего на <strong>одно стандартное отклонение</strong> — они одинаково «необычны».</p>
+</div>
+</section>
+<section id="зачем-это-нужно-на-практике" class="slide level2">
+<h2>Зачем это нужно на практике</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Сравнение разных шкал</strong></p>
+<ul>
+<li>Оценки по разным предметам</li>
+<li>Показатели здоровья в разных единицах</li>
+<li>Результаты разных тестов</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Единая интерпретация</strong></p>
+<ul>
+<li><span class="math inline">\(|z| &gt; 2\)</span> — «необычное» наблюдение (≈5% случаев)</li>
+<li><span class="math inline">\(|z| &gt; 3\)</span> — «очень необычное» (≈0.3% случаев)</li>
+<li>Выбросы легко заметить</li>
+</ul>
+</div></div>
+<div class="fragment">
+<p>Стандартное нормальное распределение — это <strong>универсальный язык</strong>, на котором можно говорить о любых нормально распределённых величинах.</p>
+</div>
+</section>
+<section id="стандартное-нормальное-распределение-что-важно-помнить" class="slide level2">
+<h2>Стандартное нормальное распределение: что важно помнить</h2>
+<ul>
+<li>Среднее = 0, SD = 1.</li>
+<li>Симметрично относительно 0.</li>
+<li>Площадь под кривой = 1 (это вероятности).</li>
+<li><strong>68%</strong> значений лежат в пределах <span class="math inline">\(\pm 1\)</span> SD.</li>
+<li><strong>95%</strong> — в пределах <span class="math inline">\(\pm 2\)</span> SD (точнее, <span class="math inline">\(\pm 1.96\)</span>).</li>
+<li><strong>99.7%</strong> — в пределах <span class="math inline">\(\pm 3\)</span> SD.</li>
+</ul>
+<div class="fragment">
+<p>Именно поэтому z-оценки удобны для проверки гипотез и построения доверительных интервалов: мы знаем, какие значения «типичны», а какие — нет.</p>
+</div>
+</section>
+<section id="как-это-выглядит-на-графике" class="slide level2">
+<h2>Как это выглядит на графике</h2>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-37-1.png" width="768" class="r-stretch"></section>
+<section id="что-важно-запомнить" class="slide level2">
+<h2>Что важно запомнить</h2>
+<ul>
+<li>Стандартизация переводит разные шкалы в <strong>единые единицы</strong> (z-оценки).</li>
+<li>Любое нормальное распределение после стандартизации становится <strong>N(0, 1)</strong>.</li>
+<li>z-оценка показывает, <strong>на сколько SD</strong> наблюдение отстоит от среднего.</li>
+<li>Это позволяет <strong>сравнивать</strong> наблюдения из разных распределений и <strong>находить выбросы</strong>.</li>
+<li>Стандартное нормальное распределение — основа для <strong>доверительных интервалов</strong> и <strong>проверки гипотез</strong>.</li>
+</ul>
+</section>
+<section id="стандартизация-z-преобразование" class="slide level2">
+<h2>Стандартизация (Z-преобразование)</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-38-1.png" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p><span class="math display">\[z = \frac{x - \mu}{\sigma}\]</span></p>
+<p>После стандартизации любое нормальное распределение превращается в стандартное нормальное:</p>
+<p><span class="math display">\[Z \sim N(0, 1)\]</span></p>
+</div></div>
+</section>
+<section id="задание-1-1" class="slide level2">
+<h2>Задание 1</h2>
+<p>Стандартизуйте вектор <code>1:5</code></p>
+<p>Чему после стандартизации будет равно среднее?</p>
+<p>Стандартное отклонение?</p>
+<!-- ## Стандартизация {.smaller} -->
+<!-- ::: {.columns} -->
+<!-- ::: {.column width="50%"} -->
+<!-- ```{r echo=FALSE, purl=FALSE} -->
+<!-- set.seed(4122113) -->
+<!-- Xi <- round(rnorm(n = 10, mean = 10, sd = 2), 0) -->
+<!-- Mu <- mean(Xi) -->
+<!-- Sd <- sd(Xi) -->
+<!-- Zi <- (Xi - Mu) / Sd -->
+<!-- Z <- data.frame(Xi, Zi) -->
+<!-- lab_sample <- substitute(paste('До стандартизации', ~bar(x)==Mu, ',  ', s==Sd), -->
+<!--                          list(Mu = format(Mu, digits = 1, nsmall = 0),  -->
+<!--                               Sd = format(Sd, digits = 1, nsmall = 2))) -->
+<!-- lab_z <- expression(paste('После стандартизации', ~bar(z)==0, ',  ', s[z]==1)) -->
+<!-- gg_sample <- ggplot(data = Z, aes(x = Xi)) +  -->
+<!--   geom_dotplot(fill = 'green4') + -->
+<!--   scale_x_continuous(breaks = seq(0, 20, 1)) + -->
+<!--   geom_vline(xintercept = mean(Xi),  -->
+<!--              colour = 'steelblue') + -->
+<!--   geom_vline(xintercept = mean(Xi) + sd(Xi) * c(-1, 1),  -->
+<!--              colour = 'steelblue', linetype = 'dashed') +  -->
+<!--   labs(title = lab_sample, x = 'x') + -->
+<!--   theme(text = element_text(size = 20)) -->
+<!-- gg_z <- ggplot(data = Z, aes(x = Zi)) +  -->
+<!--   geom_dotplot(fill = 'red3') + -->
+<!--   geom_vline(xintercept = mean(Zi),  -->
+<!--              colour = 'red3') + -->
+<!--   geom_vline(xintercept = mean(Zi) + sd(Zi) * c(-1, 1),  -->
+<!--              colour = 'red3', linetype = 'dashed') + -->
+<!--   labs(title = lab_z, x = 'z') + -->
+<!--   theme(text = element_text(size = 20)) -->
+<!-- plot_grid(gg_sample + theme_void(), -->
+<!--           gg_z + theme_void(),  -->
+<!--           ncol = 1) -->
+<!-- ``` -->
+<!-- ::: -->
+<!-- ::: {.column width="50%"} -->
+<!-- $$z_i=\frac{x_i - \bar{x}}{s}$$ -->
+<!-- Стандартизованная величина (Z-оценка) показывает, на сколько стандартных отклонений значение отличается от среднего -->
+<!-- **После стандартизации всегда**: -->
+<!-- - среднее $\bar{z} = 0$ -->
+<!-- - стандартное отклонение $s_{z} = 1$ -->
+<!-- ::: -->
+<!-- ::: -->
+<!-- --- -->
+<!-- ## Стандартизация позволяет уравнять шкалы, в которых измерены переменные -->
+<!-- ```{r echo=FALSE, purl=FALSE, fig.width = 10, fig.height=7} -->
+<!-- library(dplyr) -->
+<!-- library(tidyr) -->
+<!-- data('birthwt', package = 'MASS') -->
+<!-- gg_unscaled <- birthwt %>%  -->
+<!--   dplyr::select(age, bwt) %>%  -->
+<!--   gather(variable, value) %>%  -->
+<!--   ggplot(aes(x = variable, y = value)) +  -->
+<!--   geom_hline(yintercept = 0, colour = 'darkgrey') + -->
+<!--   geom_boxplot(fill = 'green4', width = 0.2) + -->
+<!--   labs(title = 'До стандартизации') +  -->
+<!--   theme(text = element_text(size = 18)) -->
+<!-- gg_scaled <- birthwt %>%  -->
+<!--   dplyr::select(age, bwt) %>%  -->
+<!--   scale() %>% data.frame() %>%  -->
+<!--   gather(variable, value) %>% -->
+<!--   ggplot(aes(x = variable, y = value)) +  -->
+<!--   geom_hline(yintercept = 0, colour = 'darkgrey') + -->
+<!--   geom_boxplot(fill = 'red3', width = 0.2) + -->
+<!--   labs(title = 'После стандартизации') +  -->
+<!--   theme(text = element_text(size = 18)) -->
+<!-- plot_grid(gg_unscaled, gg_scaled, ncol = 2) -->
+<!-- ``` -->
+<!-- ## Зачем нужна стандартизация? -->
+<!-- - Стандартизация приводит данные к безразмерной шкале, где всё измеряется в «стандартных отклонениях». -->
+<!-- - Это позволяет строить однотипный анализ для разнородных данных. -->
+<!-- --- -->
+</section>
+<section id="часть-6.-проверка-на-нормальность" class="slide level2 center middle inverse">
+<h2>ЧАСТЬ 6. Проверка на нормальность</h2>
+</section>
+<section id="квантильный-график" class="slide level2 smaller">
+<h2>Квантильный график</h2>
+<p>По оси <span class="math inline">\(X\)</span> отложены квантили стандартного нормального распределения, по оси <span class="math inline">\(Y\)</span> — квантили исходных данных.</p>
+<p>Если <span class="math inline">\(x \sim N(\mu,\sigma)\)</span>, то квантили стандартизованного распределения будут подобны квантилям распределения “сырых” данных и точки лягут на прямую линию.</p>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-39-1.png" width="672" class="r-stretch"></section>
+<section id="квантильный-график-в-r" class="slide level2">
+<h2>Квантильный график в <code>R</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">9128</span>)</span>
+<span id="cb68-2"><a href="" aria-label="2"></a>my_vector <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="at">n =</span> <span class="dv">150</span>, <span class="at">mean =</span> <span class="dv">10</span>, <span class="at">sd =</span> <span class="dv">3</span>)</span>
+<span id="cb68-3"><a href="" aria-label="3"></a><span class="fu">library</span>(car)</span>
+<span id="cb68-4"><a href="" aria-label="4"></a><span class="fu">qqPlot</span>(my_vector, <span class="at">id =</span> <span class="cn">FALSE</span>) <span class="co"># квантильный график</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-40-1.png" width="384" class="r-stretch"></section>
+<section id="задание-2" class="slide level2">
+<h2>Задание 2</h2>
+<p>Выполните по одному блоки кода (см. код к этой презентации).</p>
+<p>Что вы можете сказать о свойствах распределений, изображенных на квантильных графиках?</p>
+</section>
+<section id="бимодальное-двувершинное-распределение" class="slide level2">
+<h2>Бимодальное (двувершинное) распределение</h2>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-41-1.png" width="1152" class="r-stretch"></section>
+<section id="дискретное-распределение-с-длинным-правым-хвостом" class="slide level2">
+<h2>Дискретное распределение с длинным правым хвостом</h2>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-42-1.png" width="1152" class="r-stretch"></section>
+<section id="непрерывное-распределение-с-толстыми-хвостами" class="slide level2">
+<h2>Непрерывное распределение с толстыми хвостами</h2>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-43-1.png" width="1152" class="r-stretch"></section>
+<section id="непрерывное-распределение-с-длинным-правым-хвостом" class="slide level2">
+<h2>Непрерывное распределение с длинным правым хвостом</h2>
+
+<!-- Если интересны подробности, можно посмотреть симуляции, например, здесь https://stats.stackexchange.com/questions/101274/how-to-interpret-a-qq-plot -->
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-44-1.png" width="1152" class="r-stretch"></section>
+<section id="задание-3" class="slide level2">
+<h2>Задание 3</h2>
+<p>Проверьте при помощи квантильного графика, подчиняются ли эти переменные нормальному распределению:</p>
+<ul>
+<li>Рост американских женщин (датасет <code>women</code>)</li>
+<li>Длина чашелистиков у ирисов (датасет <code>iris</code>)</li>
+<li>Число пойманных рысей в Канаде с 1821 по 1934г. (датасет <code>lynx</code>)</li>
+</ul>
+</section>
+<section id="решение-3.1" class="slide level2">
+<h2>Решение (3.1)</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="" aria-label="1"></a><span class="fu">data</span>(<span class="st">"women"</span>)</span>
+<span id="cb69-2"><a href="" aria-label="2"></a><span class="fu">str</span>(women)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   15 obs. of  2 variables:
+ $ height: num  58 59 60 61 62 63 64 65 66 67 ...
+ $ weight: num  115 117 120 123 126 129 132 135 139 142 ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="" aria-label="1"></a><span class="fu">qqPlot</span>(women<span class="sc">$</span>height, <span class="at">id =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-45-1.png" width="672" class="r-stretch"></section>
+<section id="решение-3.2" class="slide level2">
+<h2>Решение (3.2)</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="" aria-label="1"></a><span class="fu">data</span>(<span class="st">"iris"</span>)</span>
+<span id="cb72-2"><a href="" aria-label="2"></a><span class="fu">str</span>(iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   150 obs. of  5 variables:
+ $ Sepal.Length: num  5.1 4.9 4.7 4.6 5 5.4 4.6 5 4.4 4.9 ...
+ $ Sepal.Width : num  3.5 3 3.2 3.1 3.6 3.9 3.4 3.4 2.9 3.1 ...
+ $ Petal.Length: num  1.4 1.4 1.3 1.5 1.4 1.7 1.4 1.5 1.4 1.5 ...
+ $ Petal.Width : num  0.2 0.2 0.2 0.2 0.2 0.4 0.3 0.2 0.2 0.1 ...
+ $ Species     : Factor w/ 3 levels "setosa","versicolor",..: 1 1 1 1 1 1 1 1 1 1 ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="" aria-label="1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb74-2"><a href="" aria-label="2"></a><span class="fu">qqPlot</span>(iris<span class="sc">$</span>Sepal.Length, <span class="at">id =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb74-3"><a href="" aria-label="3"></a><span class="fu">hist</span>(iris<span class="sc">$</span>Sepal.Length)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="" aria-label="1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-46-1.png" width="672" class="r-stretch"></section>
+<section id="решение-3.3" class="slide level2">
+<h2>Решение (3.3)</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="" aria-label="1"></a><span class="fu">data</span>(<span class="st">"lynx"</span>)</span>
+<span id="cb76-2"><a href="" aria-label="2"></a><span class="fu">str</span>(lynx)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Time-Series [1:114] from 1821 to 1934: 269 321 585 871 1475 ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="" aria-label="1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb78-2"><a href="" aria-label="2"></a><span class="fu">qqPlot</span>(lynx, <span class="at">id =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb78-3"><a href="" aria-label="3"></a><span class="fu">hist</span>(lynx)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="" aria-label="1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-47-1.png" width="672" class="r-stretch"></section>
+<section id="часть-7.-оценка-вероятностей-при-помощи-распределений" class="slide level2 center middle inverse">
+<h2>ЧАСТЬ 7. Оценка вероятностей при помощи распределений</h2>
+</section>
+<section id="кривые-распределений-можно-использовать-для-оценки-вероятностей" class="slide level2">
+<h2>Кривые распределений можно использовать для оценки вероятностей</h2>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-48-1.png" width="1152" class="r-stretch"></section>
+<section id="площадь-под-всей-кривой-распределения-равна-1" class="slide level2">
+<h2>Площадь под всей кривой распределения равна 1</h2>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-49-1.png" width="1152" class="r-stretch"></section>
+<section id="вероятность-конкретного-значения-нельзя-определить" class="slide level2">
+<h2>Вероятность конкретного значения нельзя определить</h2>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-50-1.png" width="1152" class="r-stretch"></section>
+<section id="можно-определить-вероятность-того-что-значение-будет-меньше-заданного" class="slide level2">
+<h2>Можно определить вероятность того, что значение будет меньше заданного</h2>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-51-1.png" width="1152" class="r-stretch"></section>
+<section id="остальные-площади-легко-найти-при-помощи-простых-арифметических-действий-с-площадями" class="slide level2">
+<h2>Остальные площади легко найти при помощи простых арифметических действий с площадями</h2>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/unnamed-chunk-52-1.png" width="1152" class="r-stretch"></section>
+<section id="пример-размеры-улиток" class="slide level2 smaller">
+<h2>Пример: Размеры улиток</h2>
+<p>В выборке улиток средний диаметр раковины 5 см со стандартным отклонением 1.5 см.</p>
+<ul>
+<li>Какова вероятность того, что случайно выбранная улитка окажется <strong>меньше 3 см</strong>?</li>
+<li>Какова вероятность того, что случайно выбранная улитка окажется <strong>больше 6 см</strong>?</li>
+<li>Какова доля улиток с размером раковины <strong>в пределах 3–6 см</strong>?</li>
+</ul>
+
+<!-- ![](images/tres-caracoles-by-Alberto-Villen-on-freeimages.com.jpg){width=200%} -->
+<img data-src="images/tres-caracoles-by-Alberto-Villen-on-freeimages.com.jpg" class="quarto-figure quarto-figure-center r-stretch" width="150"><p><small>tres caracoles by Alberto Villen on Freeimages.com</small></p>
+</section>
+<section id="вероятность-встретить-значение-меньше-заданного" class="slide level2 smaller">
+<h2>Вероятность встретить значение меньше заданного</h2>
+<p>В выборке улиток средний диаметр раковины 5 см со стандартным отклонением 1.5 см.</p>
+<h3 id="какова-вероятность-того-что-случайно-выбранная-улитка-окажется-меньше-3-см">Какова вероятность того, что случайно выбранная улитка окажется <strong>меньше 3 см</strong>?</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="" aria-label="1"></a>Z_1 <span class="ot">&lt;-</span> (<span class="dv">3</span> <span class="sc">-</span> <span class="dv">5</span>) <span class="sc">/</span> <span class="fl">1.5</span></span>
+<span id="cb80-2"><a href="" aria-label="2"></a><span class="fu">pnorm</span>(<span class="at">q =</span> Z_1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.09121122</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="" aria-label="1"></a><span class="co"># или то же самое</span></span>
+<span id="cb82-2"><a href="" aria-label="2"></a><span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">3</span>, <span class="at">mean =</span> <span class="dv">5</span>, <span class="at">sd =</span> <span class="fl">1.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.09121122</code></pre>
+</div>
+</div>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/snail-small-1.png" width="576" class="r-stretch"></section>
+<section id="вероятность-встретить-значение-больше-заданного" class="slide level2 smaller">
+<h2>Вероятность встретить значение больше заданного</h2>
+<p>В выборке улиток средний диаметр раковины 5 см со стандартным отклонением 1.5 см.</p>
+<h3 id="какова-вероятность-того-что-случайно-выбранная-улитка-окажется-больше-6-см">Какова вероятность того, что случайно выбранная улитка окажется <strong>больше 6 см</strong>?</h3>
+<div class="columns">
+<div class="column" style="width:33%;">
+<p>Мы умеем интегрировать только влево от выбранного значения, поэтому</p>
+<ul>
+<li>выясняем вероятность встретить значение меньше заданного <span class="math inline">\(p\)</span></li>
+<li>находим комплементарную вероятность <span class="math inline">\(1 - p\)</span></li>
+</ul>
+</div><div class="column" style="width:66%;">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="" aria-label="1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">6</span>, <span class="at">mean =</span> <span class="dv">5</span>, <span class="at">sd =</span> <span class="fl">1.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2524925</code></pre>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/snail-large-1.png" class="quarto-figure quarto-figure-center" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="вероятность-встретить-значение-в-заданных-пределах" class="slide level2 smaller">
+<h2>Вероятность встретить значение в заданных пределах</h2>
+<p>В выборке улиток средний диаметр раковины 5 см со стандартным отклонением 1.5 см.</p>
+<h3 id="какова-доля-улиток-с-размером-раковины-в-пределах-36-см">Какова доля улиток с размером раковины <strong>в пределах 3–6 см</strong>?</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="" aria-label="1"></a><span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">6</span>, <span class="at">mean =</span> <span class="dv">5</span>, <span class="at">sd =</span> <span class="fl">1.5</span>) <span class="sc">-</span> </span>
+<span id="cb86-2"><a href="" aria-label="2"></a>  <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">3</span>, <span class="at">mean =</span> <span class="dv">5</span>, <span class="at">sd =</span> <span class="fl">1.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6562962</code></pre>
+</div>
+</div>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/snail-medium-1.png" width="480" class="r-stretch"></section>
+<section id="задание-4" class="slide level2">
+<h2>Задание 4</h2>
+<p>Средний рост 18-летних мужчин в России 174.7 см со стандартным отклонением 6.65 см. В пилоты берут только людей с ростом от 160 до 190 см (по приказу Минтранса).</p>
+<ul>
+<li><p>Какова вероятность того, что случайно выбранный мужчина окажется <strong>ниже 160 см</strong>?</p></li>
+<li><p>Какова вероятность того, что случайно выбранный мужчина окажется <strong>выше 190 см</strong>?</p></li>
+<li><p>Какова доля мужчин, не подходящих по росту в пилоты, т.е. <strong>ниже 160 и выше 190 см</strong>?</p></li>
+</ul>
+</section>
+<section id="решение-4.1" class="slide level2 smaller">
+<h2>Решение (4.1)</h2>
+<p>Средний рост 18-летних мужчин в России 174.7 см со стандартным отклонением 6.65 см. В пилоты берут только с ростом от 160 до 190 см (по приказу Минтранса).</p>
+<h3 id="какова-вероятность-того-что-случайно-выбранный-мужчина-окажется-ниже-160-см">Какова вероятность того, что случайно выбранный мужчина окажется <strong>ниже 160 см</strong>?</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="" aria-label="1"></a>Z_short <span class="ot">&lt;-</span> (<span class="dv">160</span> <span class="sc">-</span> <span class="fl">174.7</span>) <span class="sc">/</span> <span class="fl">6.65</span></span>
+<span id="cb88-2"><a href="" aria-label="2"></a><span class="fu">pnorm</span>(<span class="at">q =</span> Z_short)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.01353433</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="" aria-label="1"></a><span class="co"># или то же самое</span></span>
+<span id="cb90-2"><a href="" aria-label="2"></a><span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">160</span>, <span class="at">mean =</span> <span class="fl">174.7</span>, <span class="at">sd =</span> <span class="fl">6.65</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.01353433</code></pre>
+</div>
+</div>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/men-short-1.png" width="480" class="r-stretch"></section>
+<section id="решение-4.2" class="slide level2 smaller">
+<h2>Решение (4.2)</h2>
+<p>Средний рост 18-летних мужчин в России 174.7 см со стандартным отклонением 6.65 см. В пилоты берут только с ростом от 160 до 190 см (по приказу Минтранса).</p>
+<h3 id="какова-вероятность-того-что-случайно-выбранный-мужчина-окажется-выше-190-см">Какова вероятность того, что случайно выбранный мужчина окажется <strong>выше 190 см</strong>?</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="" aria-label="1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">190</span>, <span class="at">mean =</span> <span class="fl">174.7</span>, <span class="at">sd =</span> <span class="fl">6.65</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.01070283</code></pre>
+</div>
+</div>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/men-tall-1.png" width="576" class="r-stretch"></section>
+<section id="решение-4.3" class="slide level2 smaller">
+<h2>Решение (4.3)</h2>
+<p>Средний рост 18-летних мужчин в России 174.7 см со стандартным отклонением 6.65 см. В пилоты берут только с ростом от 160 до 190 см (по приказу Минтранса).</p>
+<h3 id="какова-доля-мужчин-не-подходящих-по-росту-в-пилоты-т.е.-ниже-160-и-выше-190-см">Какова доля мужчин, не подходящих по росту в пилоты, т.е. <strong>ниже 160 и выше 190 см</strong>?</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="" aria-label="1"></a>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">190</span>, <span class="at">mean =</span> <span class="fl">174.7</span>, <span class="at">sd =</span> <span class="fl">6.65</span>)) <span class="sc">+</span> </span>
+<span id="cb94-2"><a href="" aria-label="2"></a>  <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">160</span>, <span class="at">mean =</span> <span class="fl">174.7</span>, <span class="at">sd =</span> <span class="fl">6.65</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.02423716</code></pre>
+</div>
+</div>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/men-not-pilots-1.png" width="576" class="r-stretch"></section>
+<section id="задание-5" class="slide level2">
+<h2>Задание 5</h2>
+<p>Средний рост девушек в 16 лет — 162.2 см со стандартным отклонением 6.0 см.<br>
+В пилоты берут только людей с ростом от 160 до 190 см (по приказу Минтранса).</p>
+<p>Какой процент девушек подходит по росту в пилоты?</p>
+</section>
+<section id="решение-1" class="slide level2 smaller">
+<h2>Решение</h2>
+<p>Средний рост девушек в 16 лет — 162.2 см со стандартным отклонением 6.0 см.<br>
+В пилоты берут только людей с ростом от 160 до 190 см (по приказу Минтранса).</p>
+<h3 id="какой-процент-девушек-подходит-по-росту-в-пилоты">Какой процент девушек подходит по росту в пилоты?</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="" aria-label="1"></a><span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">190</span>, <span class="at">mean =</span> <span class="fl">162.2</span>, <span class="at">sd =</span> <span class="fl">6.0</span>) <span class="sc">-</span> </span>
+<span id="cb96-2"><a href="" aria-label="2"></a>  <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">160</span>, <span class="at">mean =</span> <span class="fl">162.2</span>, <span class="at">sd =</span> <span class="fl">6.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6430644</code></pre>
+</div>
+</div>
+<p>Только 64.3 % девушек пройдут в пилоты по росту.</p>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/women-pilots-1.png" width="672" class="r-stretch"></section>
+<section id="задание-6" class="slide level2">
+<h2>Задание 6</h2>
+<p>Предположим, что вес новорожденных нормально распределен со средним значением 3500 г и стандартным отклонением 600 г.</p>
+<ul>
+<li>Какой процент детей рождается с весом больше 3200г.?</li>
+<li>Какой процент детей рождается с весом в пределах 2500-4500г.?</li>
+</ul>
+</section>
+<section id="решение-1-1" class="slide level2 smaller">
+<h2>Решение (1)</h2>
+<p>Предположим, что вес новорожденных нормально распределен со средним значением 3500 г и стандартным отклонением 600 г.</p>
+<h3 id="какой-процент-детей-рождается-с-весом-больше-3200г.">Какой процент детей рождается с весом больше 3200г.?</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="" aria-label="1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">3200</span>, <span class="at">mean =</span> <span class="dv">3500</span>, <span class="at">sd =</span> <span class="dv">600</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6914625</code></pre>
+</div>
+</div>
+<p>69.1 % детей рождается с весом больше 3200г.</p>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/baby-big-1.png" width="576" class="r-stretch"></section>
+<section id="решение-2" class="slide level2 smaller">
+<h2>Решение (2)</h2>
+<p>Предположим, что вес новорожденных нормально распределен со средним значением 3500 г и стандартным отклонением 600 г.</p>
+<h3 id="какой-процент-детей-рождается-с-весом-в-пределах-2500-4500г.">Какой процент детей рождается с весом в пределах 2500-4500г.?</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="" aria-label="1"></a><span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">4500</span>, <span class="at">mean =</span> <span class="dv">3500</span>, <span class="at">sd =</span> <span class="dv">600</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">2500</span>, <span class="at">mean =</span> <span class="dv">3500</span>, <span class="at">sd =</span> <span class="dv">600</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.9044193</code></pre>
+</div>
+</div>
+<p>90.4 % детей рождается с весом в пределах 2500-4500г.</p>
+
+<img data-src="03_descriptive_statistics_normal_distribution_files/figure-revealjs/baby-norm-1.png" width="624" class="r-stretch"></section>
+<section id="take-home-messages" class="slide level2">
+<h2>Take-home messages</h2>
+<ul>
+<li>Описательные статистики ходят только в связке.</li>
+<li>Выбирая между медианой и средним, учитывайте природу данных.</li>
+<li>Нормальное распределение <span class="math inline">\(N(\mu,\sigma)\)</span></li>
+<li>Стандартное нормальное распределение — <span class="math inline">\(N(0, 1)\)</span></li>
+<li>Стандартизация — <span class="math inline">\(z = \frac{x - \mu} {\sigma}\)</span></li>
+<li>Квантильный график — графический метод проверки формы распределения</li>
+<li>Вероятность попадания величины в любой интервал можно найти при помощи интегрирования</li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="03_descriptive_statistics_normal_distribution_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="03_descriptive_statistics_normal_distribution_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 1080,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+
+          fireSlideEnter();
+
+    
+
+          // dispatch for shiny
+
+          if (window.jQuery) {
+
+            if (previousSlide) {
+
+              window.jQuery(previousSlide).trigger("hidden");
+
+            }
+
+            if (currentSlide) {
+
+              window.jQuery(currentSlide).trigger("shown");
+
+            }
+
+          }
+
+        }
+
+    
+
+        // hookup for slidy
+
+        if (window.w3c_slidy) {
+
+          window.w3c_slidy.add_observer(function (slide_num) {
+
+            // slide_num starts at position 1
+
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
+          });
+
+        }
+
+    
+
+      })();
+
+    </script>
+
+    
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
