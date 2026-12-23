@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="04_hypothesis_testing_files/libs/clipboard/clipboard.min.js"></script>
+<script src="04_hypothesis_testing_files/libs/quarto-html/tabby.min.js"></script>
+<script src="04_hypothesis_testing_files/libs/quarto-html/popper.min.js"></script>
+<script src="04_hypothesis_testing_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="04_hypothesis_testing_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="04_hypothesis_testing_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="04_hypothesis_testing_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
+
+  <meta name="author" content="Вадим&nbsp;Хайтов">
+  <title>Тестирование статистических гипотез</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="04_hypothesis_testing_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="04_hypothesis_testing_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="04_hypothesis_testing_files/libs/revealjs/dist/theme/quarto-3aa2d78d6bb45527ab5b44599d96ceb0.css">
+  <link rel="stylesheet" href="assets/my_styles_2026.css">
+  <link href="04_hypothesis_testing_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="04_hypothesis_testing_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="04_hypothesis_testing_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="04_hypothesis_testing_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="04_hypothesis_testing_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="04_hypothesis_testing_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-color="#7ea9b9" data-state="inverse" class="quarto-title-block center">
+  <h1 class="title">Тестирование статистических гипотез</h1>
+  <p class="subtitle">Математические методы в биологии</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Вадим&nbsp;Хайтов
+</div>
+        <p class="quarto-title-affiliation">
+            Кафедра Зоологии беспозвоночных, СПбГУ
+          </p>
+    </div>
+</div>
+
+</section>
+<section id="тестирование-гипотез" class="slide level2">
+<h2>Тестирование гипотез</h2>
+<ul>
+<li>Выборочное распределение среднего значения</li>
+<li>Как устроено тестирование гипотез</li>
+<li>t-статистика</li>
+<li>Применение t-теста</li>
+<li>Статистическая значимость</li>
+</ul>
+</section>
+<section id="оценка-параметров-распределения-по-выборке" class="slide level2 center inverse">
+<h2>Оценка параметров распределения по выборке</h2>
+</section>
+<section id="задание" class="slide level2">
+<h2>Задание</h2>
+<ul>
+<li>Загрузите с сайта курса объект <code>population</code>. Это вектор, характеризующий размеры особей, в некоторой гипотетической популяции.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a><span class="fu">load</span>(<span class="st">"data/population.RData"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="задание-1" class="slide level2">
+<h2>Задание</h2>
+<ul>
+<li>Сделайте из этой совокупности случайную выборку в 5 измерений.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a>my_sample <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="at">x =</span> population, <span class="at">size =</span> <span class="dv">5</span>)</span>
+<span id="cb2-2"><a href="" aria-label="2"></a></span>
+<span id="cb2-3"><a href="" aria-label="3"></a>my_sample</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 166.6 159.8 170.1 174.5 171.3</code></pre>
+</div>
+</div>
+<ul>
+<li>Определите среднее значение и среднеквадратичное отклонение.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="fu">mean</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 168.46</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a><span class="fu">sd</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5.605622</code></pre>
+</div>
+</div>
+<ul>
+<li><p>Проведите такую выборку несколько раз.</p></li>
+<li><p>Объясните, почему каждый раз получаются разные значения.</p></li>
+</ul>
+</section>
+<section id="выборочные-оценки" class="slide level2">
+<h2>Выборочные оценки</h2>
+<ul>
+<li><p>Изучая интересующую нас систему, мы не знаем значений параметров распределения, которое описывает поведение вероятности в <strong>генеральной совокупности</strong> (<em>population</em>).</p></li>
+<li><p>Мы проводим <strong>оценку</strong> (<em>estimate</em>) этих параметров, используя <strong>выборку</strong> (<em>sample</em>).</p></li>
+<li><p>Выборка имеет ограниченный <strong>объем</strong> (<em>N</em>, или <em>n</em>).</p></li>
+<li><p>Выборка попадает в анализ в виде вектора значений <span class="math inline">\(\{x_1, x_2, x_3, \dots, x_n\}\)</span></p></li>
+</ul>
+</section>
+<section id="выборочные-оценки-1" class="slide level2">
+<h2>Выборочные оценки</h2>
+<p>Выборка может быть описана с помощью “5 number statistic”:</p>
+<div class="fragment">
+<ul>
+<li>Min</li>
+<li>Q1</li>
+<li>Q2 (Median)</li>
+<li>Q3</li>
+<li>Max</li>
+</ul>
+</div>
+</section>
+<section id="выборочные-оценки-2" class="slide level2">
+<h2>Выборочные оценки</h2>
+<p>Другой способ описания выборки</p>
+<div class="fragment">
+<ul>
+<li>Среднее значение: <span class="math inline">\(\bar{x} = \frac{\Sigma{x_i}}{n}\)</span></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Стандартное отклонение: <span class="math inline">\(sd = \sqrt{\frac{\Sigma{(x_i - \bar{x})^2}}{n-1}}\)</span></li>
+</ul>
+</div>
+<div class="fragment">
+<p>Если <span class="math inline">\(x_i \in N(\mu, \sigma)\)</span>, то</p>
+</div>
+<div class="fragment">
+<p><span class="math display">\[\bar{x} \xrightarrow[n\to\infty]{} \mu\]</span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">\[sd \xrightarrow[n\to\infty]{} \sigma\]</span></p>
+<!-- ## Выборочная оценка среднего {.center .inverse} -->
+<!-- ::: {.notes} -->
+<!-- Что мы можем сказать о среднем значении в генеральной совокупности, если у нас есть всего одна выборка? Центральная предельная теорема говорит, что если мы возьмем достаточно большую выборку из генеральной совокупности, то среднее значение будет нормально распределено. Особенно важно, что это правда даже если признак в совокупности имеет другое распределение. Повторные выборки. Зависимость точности оценки от объема выборки. Ошибка среднего SE (это иллюстрация теоремы центрального предела). -->
+<!-- ::: -->
+<!-- ## Как можно судить о свойствах генеральной совокупности по выборке? -->
+<!-- __Центральная предельная теорема__ (ЦПТ) говорит, что если мы возьмем достаточно большую выборку из генеральной совокупности, то среднее значение будет нормально распределено с параметрами $\mu_{\bar x}$ и $\sigma_{\bar{x}}$: -->
+<!-- $$\bar X \sim N(\mu_{\bar x}, \sigma_{\bar x})$$ -->
+<!-- Причем $\sigma_{\bar x} = \frac{\sigma}{\sqrt{n}}$. -->
+<!-- __Важно__: это будет так при *больших объемах выборки* ($n > 30$, или даже $n > 100$), даже если $x$ в генеральной совокупности не подчиняется нормальному распределению. -->
+<!-- Давайте проверим на опыте, так ли это. -->
+<!-- ## Цена алмазов -->
+<!-- Представим, что данные об алмазах из датасета `diamonds` (пакет `ggplot2`) — это генеральная совокупность. -->
+<!-- Перед вами распределение цены алмазов. Давайте будем брать из этого распределения выборки и оценивать по ним среднее значение. -->
+<!-- ::: {.columns} -->
+<!-- ::: {.column width="50%"} -->
+<!-- ```{r echo=FALSE, purl=FALSE} -->
+<!-- data("diamonds") -->
+<!-- X <- na.omit(diamonds$price) -->
+<!-- sig <- sd(X) -->
+<!-- mu <- mean(X) -->
+<!-- lab <- paste('bar(x) ==', format(mu, nsmall = 0, digits = 1), '~~~sd ==', format(sig, nsmall = 0, digits = 1)) -->
+<!-- gg_population <- ggplot(data = data.frame(x = X), aes(x = x)) + -->
+<!--   geom_histogram(fill = 'lightskyblue1', colour = 'black') + -->
+<!--   geom_vline(xintercept = mu, colour = 'red', size = 2) + -->
+<!--   annotate('text', x = Inf, y = Inf, hjust = 1.1, vjust = 1.5, -->
+<!--            label = lab, parse = T, size = 5) + -->
+<!--   labs(x = 'price', y = "count") -->
+<!-- gg_population -->
+<!-- ``` -->
+<!-- ::: -->
+<!-- ::: {.column width="50%"} -->
+<!-- ![](images/Diamond-age-bySteve-Jurvetson-on-Flickr.jpg){width="75%"} -->
+<!-- ::: {.tiny} -->
+<!-- Diamond Age by Steve Jurvetson on Flickr -->
+<!-- ::: -->
+<!-- ::: -->
+<!-- ::: -->
+</div>
+</section>
+<section id="в-генеральной-совокупности" class="slide level2">
+<h2>В генеральной совокупности</h2>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-4-1.png" width="960" class="r-stretch"></section>
+<section id="возьмем-несколько-выборок-одинакового-объема" class="slide level2">
+<h2>Возьмем несколько выборок одинакового объема</h2>
+<p>Для начала пусть это будет 10 выборок из одной и той же генеральной совокупности, но объем выборки будет маленьким n = 3</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">12345</span>)</span>
+<span id="cb8-2"><a href="" aria-label="2"></a>n <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb8-3"><a href="" aria-label="3"></a>samples <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(population, <span class="at">size =</span> n)))</span>
+<span id="cb8-4"><a href="" aria-label="4"></a></span>
+<span id="cb8-5"><a href="" aria-label="5"></a>samples</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 169.4000 168.0000 176.0667 171.3667 174.5667 169.0000 177.0000 170.7333
+ [9] 172.5000 167.5667</code></pre>
+</div>
+</div>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-6-1.png" width="960" class="r-stretch"><ul>
+<li>Опишите, что вы видите.</li>
+</ul>
+</section>
+<section id="возьмем-несколько-выборок-большего-объема" class="slide level2">
+<h2>Возьмем несколько выборок большего объема</h2>
+<p>Теперь возьмем 10 выборок, но уже большего объема</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">12345</span>)</span>
+<span id="cb10-2"><a href="" aria-label="2"></a>n <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb10-3"><a href="" aria-label="3"></a>samples <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(population, <span class="at">size =</span> n)))</span>
+<span id="cb10-4"><a href="" aria-label="4"></a></span>
+<span id="cb10-5"><a href="" aria-label="5"></a>samples</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 171.36 173.46 170.04 167.98 169.99 167.41 168.03 170.17 172.42 169.70</code></pre>
+</div>
+</div>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-8-1.png" width="960" class="r-stretch"><ul>
+<li>Опишите, что вы видите.</li>
+</ul>
+</section>
+<section id="еще-увеличим-объем-выборки" class="slide level2">
+<h2>Еще увеличим объем выборки</h2>
+<p>Теперь возьмем 10 выборок еще большего объема</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">12345</span>)</span>
+<span id="cb12-2"><a href="" aria-label="2"></a>n <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb12-3"><a href="" aria-label="3"></a>samples <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(population, <span class="at">size =</span> n)))</span>
+<span id="cb12-4"><a href="" aria-label="4"></a></span>
+<span id="cb12-5"><a href="" aria-label="5"></a>samples</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 170.174 170.673 170.325 170.856 169.369 170.275 170.058 170.137 170.447
+[10] 170.454</code></pre>
+</div>
+</div>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-10-1.png" width="960" class="r-stretch"><ul>
+<li>Опишите, что вы видите.</li>
+</ul>
+<!-- ::: {.columns} -->
+<!-- ::: {.column width="50%"} -->
+<!-- ```{r gg-sample, echo=FALSE, purl=FALSE, fig.height = 10} -->
+<!-- set.seed(83314197) -->
+<!-- gg_sample_hist <- function(x, size) { -->
+<!--   id <- sample(x = length(x), size = size) -->
+<!--   my_mean <- mean(x[id]) -->
+<!--   ggplot(data = data.frame(x = x[id]), aes(x = x)) + -->
+<!--     geom_histogram(binwidth = 50, fill = 'grey40', colour = 'grey40') + -->
+<!--     geom_vline(xintercept = mu, colour = 'red', size = 2) + -->
+<!--     geom_vline(xintercept = my_mean, colour = 'yellow3', size = 2) + -->
+<!--     annotate('text', x = Inf, y = Inf, hjust = 3.1, vjust = 1.5, -->
+<!--              label = paste('n ==', size), -->
+<!--              parse = T, size = 5) + -->
+<!--     annotate('text', x = Inf, y = Inf, hjust = 1.1, vjust = 1.5, -->
+<!--              label = paste('bar(x) ==', format(my_mean, nsmall = 2, digits = 2)), -->
+<!--              parse = T, size = 5) + labs(y = "count") -->
+<!-- } -->
+<!-- gg_void <- ggplot() + theme_void() -->
+<!-- n <- 5 -->
+<!-- plot_grid(gg_population + coord_cartesian(xlim = c(-1, max(X))) + theme(axis.title.x = element_blank()), -->
+<!--           gg_sample_hist(X, n) + coord_cartesian(xlim = c(-1, max(X))) + theme(axis.title.x = element_blank()), -->
+<!--           gg_sample_hist(X, n) + coord_cartesian(xlim = c(-1, max(X))) + theme(axis.title.x = element_blank()), -->
+<!--           gg_sample_hist(X, n) + coord_cartesian(xlim = c(-1, max(X))) + theme(axis.title.x = element_blank()), -->
+<!--           gg_sample_hist(X, n) + coord_cartesian(xlim = c(-1, max(X))) + theme(axis.title.x = element_blank()), -->
+<!--           gg_sample_hist(X, n) + coord_cartesian(xlim = c(-1, max(X))) + labs(x = 'price'), -->
+<!--           ncol = 1, align = 'v', rel_heights = c(1, 1, 1, 1, 1, 1.2)) -->
+<!-- ``` -->
+<!-- ::: -->
+<!-- ::: {.column width="50%"} -->
+</section>
+<section id="средние-в-выборках" class="slide level2">
+<h2>Средние в выборках</h2>
+<p>Средние в выборках отличаются от среднего в генеральной совокупности.</p>
+<p>Если взять много выборок определенного размера, можно построить распределение выборочных средних.</p>
+<p>Как изменится форма распределения выборочных средних при изменении объема выборки?</p>
+<!-- ## Распределение выборочных средних при разных объемах выборки -->
+<!-- ::: {.columns} -->
+<!-- ::: {.column width="50%"} -->
+<!-- ```{r gg-many-sampling-distr, echo=FALSE, purl=FALSE, fig.height=10} -->
+<!-- sample_mean <- function(x, size){ -->
+<!--   id <- sample(x = length(x), size) -->
+<!--   my_mean <- mean(x[id]) -->
+<!--   return(my_mean) -->
+<!-- } -->
+<!-- gg_sample_means <- function(x, n_samples, size){ -->
+<!--   my_means <- replicate(n = n_samples, expr = sample_mean(x, size)) -->
+<!--   mean_of_means <- mean(my_means) -->
+<!--   sd_of_means <- sd(my_means) -->
+<!--   ggplot(data = data.frame(means = my_means), aes(x = means)) + -->
+<!--     geom_histogram(binwidth = 4, fill = 'yellow3', alpha = 0.3, color = 'black') + -->
+<!--     geom_vline(xintercept = mu, colour = 'red', size = 3) + -->
+<!--     geom_vline(xintercept = mean_of_means, colour = 'gold1', size = 1.5) + -->
+<!--     annotate('text', x = -Inf, y = Inf, hjust = -0.1, vjust = 1.5, -->
+<!--              label = paste('n ==', size), -->
+<!--              parse = T, size = 5) + -->
+<!--     annotate('text', x = Inf, y = Inf, hjust = 1.1, vjust = 1.5, -->
+<!--              label = paste('bar(x) ==', format(mean_of_means, nsmall = 2, digits = 2), '~~~sd ==', format(sd_of_means, nsmall = 2, digits = 2)), -->
+<!--              parse = T, size = 5) + -->
+<!--     labs(y = "count") -->
+<!-- } -->
+<!-- n_samples <- 500 -->
+<!-- plot_grid(gg_population + coord_cartesian(xlim = c(0, 20000)), -->
+<!--           gg_sample_means(x = X, n_samples = n_samples, size = 2) + -->
+<!--             coord_cartesian(xlim = c(0, 20000)) + theme(axis.title.x = element_blank()), -->
+<!--           gg_sample_means(x = X, n_samples = n_samples, size = 4) + -->
+<!--             coord_cartesian(xlim = c(0, 20000)) + theme(axis.title.x = element_blank()), -->
+<!--           gg_sample_means(x = X, n_samples = n_samples, size = 10) + -->
+<!--             coord_cartesian(xlim = c(0, 20000)) + theme(axis.title.x = element_blank()), -->
+<!--           gg_sample_means(x = X, n_samples = n_samples, size = 30) + -->
+<!--             coord_cartesian(xlim = c(0, 20000)) + labs(x = 'sample mean'), -->
+<!--           ncol = 1, align = 'v', rel_heights = c(1, 1, 1, 1, 1.2)) -->
+<!-- ``` -->
+<!-- ::: -->
+<!-- ::: {.column width="50%"} -->
+<!-- ### Распределение выборочных средних при разных объемах выборки -->
+<!-- $$\bar X \sim N(\mu_{\bar x}, \sigma_{\bar x})$$ -->
+<!-- $\mu_{\bar x} = \mu$ — среднее значение выборочных средних стремится к среднему в генеральной совокупности. -->
+<!-- $\sigma_{\bar x} = \sigma / \sqrt{n}$ — стандартное отклонение в $\sqrt{n}$ раз меньше стандартного отклонения в генеральной совокупности. -->
+<!-- $\sigma_{\bar x}$ называют стандартной ошибкой среднего и обозначают $SE_{\bar{x}}$. -->
+<!-- ::: -->
+<!-- ::: -->
+<!-- ## Центральная предельная теорема очень важна в статистике -->
+<!-- ::: {.columns} -->
+<!-- ::: {.column width="50%"} -->
+<!-- ```{r echo=FALSE, purl=FALSE} -->
+<!-- gg_sample_means(x = X, n_samples = n_samples, size = 100) + labs(x = 'sample means') -->
+<!-- ``` -->
+<!-- ::: -->
+<!-- ::: {.column width="50%"} -->
+<!-- $$\bar X \sim N(\mu, \sigma / \sqrt{n})$$ -->
+<!-- Пользуясь ее выводами, мы сможем: -->
+<!-- - строить доверительные интервалы -->
+<!-- - тестировать гипотезы -->
+<!-- ::: -->
+<!-- ::: -->
+</section>
+<section>
+<section id="стандартная-ошибка-среднего" class="title-slide slide level1 center">
+<h1>Стандартная ошибка среднего</h1>
+
+</section>
+<section id="мы-всегда-работаем-с-выборкой-а-не-с-генеральной-совокупностью" class="slide level2">
+<h2>Мы всегда работаем с выборкой, а не с генеральной совокупностью</h2>
+<ul>
+<li>Генеральная совокупность имеет истинное среднее <span class="math inline">\(\mu\)</span> (мы его не знаем).</li>
+<li>Наша выборка дала <span class="math inline">\(\bar x\)</span> — оценку <span class="math inline">\(\mu\)</span>.</li>
+<li>Оценка <strong>колеблется</strong> от выборки к выборке.</li>
+<li>Но! При увеличении объема выборки наши оценки все больше концентрируются вокруг истинного значения.</li>
+</ul>
+<p>Нам нужна мера того, <strong>насколько сильно</strong> <em>выборочное среднее</em> может отклоняться от истинного <span class="math inline">\(\mu\)</span>.</p>
+</section>
+<section id="представим-что-мы-берем-много-выборок" class="slide level2">
+<h2>Представим, что мы берем много выборок</h2>
+<p>Но мы можем <strong>симулировать</strong> это: брать выборки одного и того же объёма <span class="math inline">\(n\)</span> и каждый раз считать среднее.</p>
+<p>Получится <strong>распределение выборочных средних</strong> — и его разброс как раз и покажет, насколько среднее «гуляет» от выборки к выборке.</p>
+</section>
+<section id="симуляция-много-выборок-много-средних" class="slide level2">
+<h2>Симуляция: много выборок — много средних</h2>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-11-1.png" width="960" class="r-stretch"><div class="fragment">
+<p>Распределение средних <strong>симметрично</strong> и сосредоточено вокруг истинного <span class="math inline">\(\mu\)</span>.</p>
+<p>Его разброс — называеся <strong>стандартной ошибкой</strong>.</p>
+</div>
+</section>
+<section id="стандартная-ошибка-это-sd-распределения-выборочных-средних" class="slide level2">
+<h2>Стандартная ошибка — это SD распределения выборочных средних</h2>
+<p><span class="math display">\[SE_{\bar x} = SD(\bar x) = \sqrt{\frac{\sigma^2}{n}} = \frac{\sigma}{\sqrt{n}}\]</span></p>
+<div class="fragment">
+<ul>
+<li><span class="math inline">\(\sigma\)</span> — стандартное отклонение в <strong>генеральной совокупности</strong> (разброс отдельных наблюдений).</li>
+<li><span class="math inline">\(n\)</span> — объём выборки.</li>
+<li><span class="math inline">\(SE_{\bar x}\)</span> — стандартное отклонение <strong>выборочных средних</strong> (разброс оценок).</li>
+</ul>
+</div>
+<div class="fragment">
+<p><strong>Ключевая идея:</strong> чем больше <span class="math inline">\(n\)</span>, тем <strong>меньше</strong> SE.</p>
+</div>
+</section>
+<section id="se-уменьшается-с-ростом-объема-выборки" class="slide level2">
+<h2>SE уменьшается с ростом объема выборки</h2>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-12-1.png" width="960" class="r-stretch"><div class="fragment">
+<p>При увеличении <span class="math inline">\(n\)</span> распределение средних <strong>сужается</strong> — оценки становятся точнее. Форма распределения средних значений стремится к нормальному распределению (Центральная предельная теорема).</p>
+</div>
+</section>
+<section id="центральная-предельная-теорема-цпт" class="slide level2">
+<h2>Центральная предельная теорема (ЦПТ)</h2>
+<h3 id="формулировка">Формулировка</h3>
+<p>Пусть <span class="math inline">\(X_1, X_2, \dots, X_n\)</span> — независимые одинаково распределённые случайные величины со средним <span class="math inline">\(\mu\)</span> и дисперсией <span class="math inline">\(\sigma^2\)</span>. Тогда при <span class="math inline">\(n \to \infty\)</span> распределение выборочного среднего</p>
+<p><span class="math display">\[\bar X = \frac{1}{n}\sum_{i=1}^{n} X_i\]</span></p>
+<p>стремится к нормальному распределению со средним <span class="math inline">\(\mu\)</span> и дисперсией <span class="math inline">\(\sigma^2/n\)</span>:</p>
+<p><span class="math display">\[\bar X \sim N\left(\mu, \frac{\sigma^2}{n}\right) \quad \text{при } n \to \infty\]</span></p>
+<div class="fragment">
+<p>Для стандартизованных величин:</p>
+<p><span class="math display">\[\frac{\bar X - \mu}{\sigma / \sqrt{n}} \xrightarrow{} N(0, 1)\]</span></p>
+</div>
+</section>
+<section id="что-показывает-se" class="slide level2">
+<h2>Что показывает SE</h2>
+<ul>
+<li>Насколько сильно <span class="math inline">\(\bar x\)</span> может «гулять» от выборки к выборке.</li>
+<li>Точность оценки среднего.</li>
+<li>Масштаб ошибки, которую мы совершаем, используя <span class="math inline">\(\bar x\)</span> как оценку <span class="math inline">\(\mu\)</span>.</li>
+<li>SE - это мера статистической неопределенности оценки.</li>
+</ul>
+</section>
+<section id="еще-одно-важное-свойство-se" class="slide level2">
+<h2>Еще одно важное свойство SE</h2>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-13-1.png" width="960" class="r-stretch"><p>Красная линия — истинное <span class="math inline">\(\mu\)</span>, оранжевый отрезок — <span class="math inline">\(\pm SE\)</span> вокруг него. В этот отрезок попадает примерно 68% выборочных средних (если распределение нормальное).</p>
+<div class="fragment">
+<p>А что будет, если если мы увеличим интервал и отложим не одно значение SE, a 2*SE ?</p>
+</div>
+</section>
+<section id="доверительный-интервал" class="slide level2 center inverse">
+<h2>Доверительный интервал</h2>
+</section>
+<section id="как-быть-если-у-нас-только-одна-выборка" class="slide level2">
+<h2>Как быть, если у нас только одна выборка?</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb14-2"><a href="" aria-label="2"></a>n <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb14-3"><a href="" aria-label="3"></a>my_sample <span class="ot">&lt;-</span> <span class="fu">sample</span>(population, <span class="at">size =</span> n)</span>
+<span id="cb14-4"><a href="" aria-label="4"></a></span>
+<span id="cb14-5"><a href="" aria-label="5"></a><span class="fu">round</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 167 171 168 165 162 166 178 169 164 164</code></pre>
+</div>
+</div>
+</section>
+<section id="точечные-и-интервальные-оценки" class="slide level2">
+<h2>Точечные и интервальные оценки</h2>
+<p>Точечная оценка центральной тенденции (матожидания)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a><span class="fu">mean</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 167.28</code></pre>
+</div>
+</div>
+<p><strong>Интервальная оценка</strong> — это диапазон значений, который с заданной вероятностью (уровнем доверия) накрывает истинное значение параметра генеральной совокупности.</p>
+</section>
+<section id="если-выполняется-центральная-предельная-теорема" class="slide level2">
+<h2>Если выполняется центральная предельная теорема…</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-16-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:40%;">
+<p>Было</p>
+<p><span class="math display">\[\bar X \sim N(\mu, \sigma/ \sqrt{n})\]</span></p>
+<p>После стандартизации:</p>
+<p><span class="math display">\[\frac{\bar X - \mu}{\sigma / \sqrt{n}} \sim N(0, 1)\]</span></p>
+<p>Стандартизованное распределение выборочных средних — это стандартное нормальное распределение.</p>
+</div></div>
+</section>
+<section id="доверительный-интервал-можно-получить-из-параметров-нормального-распределения" class="slide level2">
+<h2>Доверительный интервал можно получить из параметров нормального распределения</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-17-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Почему 95% интервал?</p>
+<p>Просто так договорились…</p>
+</div><div class="column" style="width:40%;">
+<p><strong>Доверительный интервал</strong> - это интервал, в который попадает заданный процент выборочных средних.</p>
+<p>В 95% доверительный интервал попадает выборочное среднее в 95% <em>повторных</em> выборок.</p>
+<p>Как найти этот интервал?</p>
+</div></div>
+</section>
+<section id="доверительный-интервал-из-нормального-распределения" class="slide level2">
+<h2>Доверительный интервал из нормального распределения</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-18-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">\[\bar{x} \pm z_{\alpha} \cdot \sigma / \sqrt{n}\]</span></p>
+</div><div class="column" style="width:40%;">
+<p>Чтобы найти границы 95% доверительного интервала, исходя из свойств нормального распределения, нужно найти <em>квантили стандартного нормального распределения</em>, которые соответствуют вероятностям 0.025 и 0.975</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="" aria-label="1"></a><span class="fu">qnorm</span>(<span class="at">p =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -1.959964  1.959964</code></pre>
+</div>
+</div>
+<p><span class="math inline">\(z_{0.05} = 1.96\)</span></p>
+<p>95% выборочных средних в повторных выборках будут лежать в пределах <span class="math inline">\(\pm 1.96\)</span> стандартных ошибок вокруг среднего значения.</p>
+</div></div>
+</section>
+<section id="доверительный-интервал-из-нормального-распределения-для-нашей-выборки" class="slide level2">
+<h2>Доверительный интервал из нормального распределения для нашей выборки</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="" aria-label="1"></a>sample_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Пердполагается, что мы откуда-то знаем, что <span class="math inline">\(\sigma = 5\)</span></p>
+<p>Тогда доверительный интервал</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="" aria-label="1"></a>SE <span class="ot">&lt;-</span> <span class="dv">5</span><span class="sc">/</span><span class="fu">sqrt</span>(n)</span>
+<span id="cb21-2"><a href="" aria-label="2"></a></span>
+<span id="cb21-3"><a href="" aria-label="3"></a>CI_lower <span class="ot">&lt;-</span> sample_mean <span class="sc">-</span> <span class="fl">1.96</span><span class="sc">*</span>SE</span>
+<span id="cb21-4"><a href="" aria-label="4"></a>CI_upper <span class="ot">&lt;-</span> sample_mean <span class="sc">+</span> <span class="fl">1.96</span><span class="sc">*</span>SE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Генеральное значение срденего (матожидание) лежит в пределах от 164.1809679 до 170.3790321.</p>
+<p><strong>Плохо!</strong> У нас маленькая выборка, да и <span class="math inline">\(\sigma\)</span> нам, на самом деле, неизвестна.</p>
+</section>
+<section id="условия-применимости-нормального-распределения-для-доверительного-интервала" class="slide level2">
+<h2>Условия применимости нормального распределения для доверительного интервала</h2>
+<ol type="1">
+<li><p>Должна быть известна <span class="math inline">\(\sigma\)</span> в генеральной совокупности.</p></li>
+<li><p>Должны выполняться условия, при которых справедлива ЦПТ:</p></li>
+</ol>
+<ul>
+<li><p>Наблюдения в выборке должны быть независимы друг от друга.</p></li>
+<li><p>Большой объем выборки (n &gt; 30) <strong>или</strong> нормальное распределение значений <span class="math inline">\(x\)</span></p></li>
+</ul>
+</section>
+<section id="если-pmb-sigma-не-известна" class="slide level2">
+<h2>Если <span class="math inline">\(\pmb \sigma\)</span> не известна</h2>
+<p>Если <span class="math inline">\(\sigma\)</span> в генеральной совокупности не известна (а так обычно и бывает), ее можно оценить по выборочному стандартному отклонению <span class="math inline">\(sd\)</span>.</p>
+<p><span class="math display">\[\sigma / \sqrt{n} \approx sd/\sqrt{n}\]</span></p>
+<p>После стандартизации:</p>
+<p><span class="math display">\[\frac{\bar X - \mu}{SE_{\bar x}} = \frac{\bar X - \mu}{sd / \sqrt{n}} \sim t_{df = n - 1}\]</span></p>
+<p>стандартизованное распределение выборочных средних подчиняется так называемому <strong><em>t-распределению</em></strong></p>
+</section>
+<section id="t-распределение-или-распределение-стьюдента" class="slide level2">
+<h2><em>t</em>-распределение, или распределение Стьюдента</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-22-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>Симметричное колоколообразное распределение с толстыми хвостами.</li>
+<li>Единственный параметр — число степеней свободы <span class="math inline">\(df\)</span> (для доверительного интервала <span class="math inline">\(df = n - 1\)</span>).</li>
+<li>При увеличении объема выборки <span class="math inline">\(t\)</span>-распределение приближается к нормальному.</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<p><img data-src="images/William_Sealy_Gosset.png" style="width:50.0%"></p>
+<p>William Sealy Gosset</p>
+<p>Плотность вероятности для t-распределения:</p>
+<p><span class="math display">\[
+f(t) = \frac{\Gamma\left(\frac{df+1}{2}\right)}{\sqrt{df\,\pi}\,\Gamma\left(\frac{df}{2}\right)} \left(1 + \frac{t^2}{df}\right)^{-\frac{df+1}{2}}
+\]</span></p>
+</div></div>
+</section>
+<section id="доверительный-интервал-из-t-распределения" class="slide level2">
+<h2>Доверительный интервал из <em>t</em>-распределения</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-23-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Обязательно используется, если:</p>
+<ul>
+<li>Объем выборки мал.</li>
+<li><span class="math inline">\(\sigma\)</span> не известна.</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<p><span class="math display">\[\bar{x} \pm t_{\alpha, df} \cdot s / \sqrt{n}\]</span></p>
+<p><span class="math inline">\(df = n - 1\)</span></p>
+<p>Условия применимости:</p>
+<p>Выполняются условия, при которых справедлива ЦПТ:</p>
+<ul>
+<li>Наблюдения в выборке независимы друг от друга.</li>
+<li>Большой объем выборки и нет “выбросов” <strong>или</strong> нормальное распределение <span class="math inline">\(x\)</span></li>
+</ul>
+</div></div>
+</section>
+<section id="доверительный-интервал-для-нашей-выборки-согласно-t-распределению" class="slide level2">
+<h2>Доверительный интервал для нашей выборки, согласно t-распределению</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="" aria-label="1"></a>tt <span class="ot">&lt;-</span> <span class="fu">t.test</span>(my_sample)</span>
+<span id="cb22-2"><a href="" aria-label="2"></a></span>
+<span id="cb22-3"><a href="" aria-label="3"></a><span class="fu">as.numeric</span>(tt<span class="sc">$</span>conf.int) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 164.0432 170.5168</code></pre>
+</div>
+</div>
+<p>Генеральное значение срденего (матожидание) лежит в пределах от 164.0432263 до 170.5167737.</p>
+</section>
+<section id="что-делать-если-у-нас-нет-увернности-в-справедливости-условий-применимости-цпт" class="slide level2">
+<h2>Что делать если у нас нет увернности в справедливости условий применимости ЦПТ?</h2>
+<p>Очень часто мы имеем данные, когда у нас есть сомнения в применимости ЦПТ.</p>
+<ul>
+<li>Явное отклонение от нормального распределения (скошенные распределения)</li>
+<li>Есть большие выбросы</li>
+<li>Есть взаимозависимости между данными (например, временные ряды)</li>
+</ul>
+</section></section>
+<section>
+<section id="поможем-себе-сами---bootstrap-метод-оценки-доверительного-интервала" class="title-slide slide level1 center">
+<h1>Поможем себе сами - bootstrap метод оценки доверительного интервала</h1>
+
+</section>
+<section id="дано" class="slide level2">
+<h2>Дано</h2>
+<ul>
+<li>Генеральная совокупность <code>population</code> (загружена из <code>data/population.RData</code>).</li>
+<li>Одна выборка объема <span class="math inline">\(n = 10\)</span>.</li>
+<li>Условия применимости ЦПТ вызывают сомнения (малая выборка, возможная скощенность, выбросы).</li>
+</ul>
+</section>
+<section id="шаг-1.-загружаем-данные-и-берём-выборку" class="slide level2">
+<h2>Шаг 1. Загружаем данные и берём выборку</h2>
+<p>У нас уже есть выборка</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="" aria-label="1"></a><span class="fu">round</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 167 171 168 165 162 166 178 169 164 164</code></pre>
+</div>
+</div>
+<p>Посмотрим на выборочные статистики:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="" aria-label="1"></a><span class="fu">mean</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 167.28</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="" aria-label="1"></a><span class="fu">sd</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4.524698</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="" aria-label="1"></a><span class="fu">median</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 166.55</code></pre>
+</div>
+</div>
+</section>
+<section id="шаг-2.-идея-бутстрепа" class="slide level2">
+<h2>Шаг 2. Идея бутстрепа</h2>
+<p>Мы <strong>не знаем</strong> генеральную совокупность, но у нас есть выборка.</p>
+<div class="fragment">
+<p><strong>Бутстреп</strong> имитирует «повторные выборки из генеральной совокупности», используя саму выборку как ее приближение:</p>
+<ol type="1">
+<li>Извлекаем из выборки новую выборку <strong>того же объема <span class="math inline">\(n\)</span></strong>, но <strong>с возвращением</strong> (каждое наблюдение может попасть несколько раз).</li>
+<li>Считаем статистику (в нашем случае — среднее) на этой бутстреп-выборке.</li>
+<li>Повторяем шаги 1–2 много раз (например, <span class="math inline">\(B = 1000\)</span> или <span class="math inline">\(B = 10000\)</span>).</li>
+<li>Получаем <strong>бутстреп-распределение</strong> статистики.</li>
+</ol>
+<p>По этому распределению и строим доверительный интервал.</p>
+</div>
+</section>
+<section id="шаг-3.-одна-бутстреп-выборка" class="slide level2">
+<h2>Шаг 3. Одна бутстреп-выборка</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb32-2"><a href="" aria-label="2"></a>boot_sample <span class="ot">&lt;-</span> <span class="fu">sample</span>(my_sample, <span class="at">size =</span> n, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb32-3"><a href="" aria-label="3"></a><span class="fu">round</span>(boot_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 164 165 178 167 171 178 171 168 167 162</code></pre>
+</div>
+</div>
+<div class="fragment">
+<p>Среднее этой бутстреп-выборки:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="" aria-label="1"></a><span class="fu">mean</span>(boot_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 169.09</code></pre>
+</div>
+</div>
+<p>Обратите внимание: некоторые исходные значения попали в бутстреп-выборку несколько раз, некоторые — ни разу. Это и есть «выборка с возвращением».</p>
+</div>
+</section>
+<section id="шаг-4.-много-бутстреп-выборок" class="slide level2">
+<h2>Шаг 4. Много бутстреп-выборок</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb36-2"><a href="" aria-label="2"></a>B <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb36-3"><a href="" aria-label="3"></a></span>
+<span id="cb36-4"><a href="" aria-label="4"></a>boot_means <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, <span class="fu">mean</span>(<span class="fu">sample</span>(my_sample, <span class="at">size =</span> n, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="бутстреп-распределение-среднего" class="slide level2">
+<h2>Бутстреп-распределение среднего:</h2>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-30-1.png" width="960" class="r-stretch"><p>Красная линия — среднее исходной выборки.</p>
+</section>
+<section id="шаг-5.-перцентильный-доверительный-интервал" class="slide level2">
+<h2>Шаг 5. Перцентильный доверительный интервал</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Самый простой способ — взять квантили бутстреп-распределения:</p>
+<ul>
+<li>нижняя граница: 2.5%-квантиль,</li>
+<li>верхняя граница: 97.5%-квантиль.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="" aria-label="1"></a>ci_percentile <span class="ot">&lt;-</span> <span class="fu">quantile</span>(boot_means, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
+<span id="cb37-2"><a href="" aria-label="2"></a>ci_percentile</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  2.5%  97.5% 
+164.82 170.21 </code></pre>
+</div>
+</div>
+<p><strong>Перцентильный бутстреп доверительный интервал</strong>: 95% бутстреп-средних лежат между этими границами.</p>
+</div><div class="column" style="width:50%;">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="" aria-label="1"></a>Pl_boot_distr <span class="sc">+</span></span>
+<span id="cb39-2"><a href="" aria-label="2"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> ci_percentile, <span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb39-3"><a href="" aria-label="3"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">170</span>, <span class="at">color =</span> <span class="st">"red"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-32-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>“Неизвестный” параметр <span class="math inline">\(mu=170\)</span> попал в доверительный интервал!</p>
+</div></div>
+</section>
+<section id="шаг-6.-сравним-с-обычным-t-интервалом" class="slide level2">
+<h2>Шаг 6. Сравним с обычным t-интервалом</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="" aria-label="1"></a>t_test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(my_sample)</span>
+<span id="cb40-2"><a href="" aria-label="2"></a>ci_t <span class="ot">&lt;-</span> t_test<span class="sc">$</span>conf.int</span>
+<span id="cb40-3"><a href="" aria-label="3"></a>ci_t</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 164.0432 170.5168
+attr(,"conf.level")
+[1] 0.95</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="" aria-label="1"></a>ci_percentile</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  2.5%  97.5% 
+164.82 170.21 </code></pre>
+</div>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>t-интервал</strong></p>
+<ul>
+<li>Требует нормальности (или большого <span class="math inline">\(n\)</span>).</li>
+<li>Чувствителен к выбросам.</li>
+<li>Узкий, если данные «ведут себя хорошо».</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Бутстреп-интервал</strong></p>
+<ul>
+<li>Не требует нормальности.</li>
+<li>Учитывает форму распределения, соответствующую данным, и выбросы.</li>
+<li>Может быть шире или уже t-интервала — зависит от данных.</li>
+<li>Перцентильный интервал может быть асимметричным — это отражает структуру данных.</li>
+</ul>
+</div></div>
+</div>
+</section>
+<section id="шаг-7.-визуализация-t-интервал-vs-бутстреп-интервал" class="slide level2">
+<h2>Шаг 7. Визуализация: t-интервал vs бутстреп-интервал</h2>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-34-1.png" width="960" class="r-stretch"><p>Пунктирная линия — выборочное среднее.</p>
+</section>
+<section id="если-выборка-не-противоречит-нормальному-распределению-то-бутстреп-и-t-распределние-близки" class="slide level2">
+<h2>Если выборка не противоречит нормальному распределению, то бутстреп и t-распределние близки</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="" aria-label="1"></a><span class="fu">library</span>(car)</span>
+<span id="cb44-2"><a href="" aria-label="2"></a><span class="fu">qqPlot</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-35-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 7 5</code></pre>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-36-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="когда-бутстреп-особенно-полезен" class="slide level2">
+<h2>Когда бутстреп особенно полезен</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Ситуации, где бутстреп — естественный выбор</strong></p>
+<ul>
+<li>Малая выборка и скошенное распределение.</li>
+<li>Выбросы, которые нельзя обоснованно удалить.</li>
+<li>Зависимые наблюдения (временные ряды, кластеризованные данные).</li>
+<li>Можно строить для других статистик: медиана, коэффициент корреляции, отношение дисперсий, квантили.</li>
+<li>Нет аналитической формулы для SE.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Когда обычный t-интервал все же лучше</strong></p>
+<ul>
+<li>Большая выборка и приблизительно нормальное распределение.</li>
+<li>Нет выбросов и зависимости.</li>
+<li>Нужна простая и быстрая оценка.</li>
+<li>Есть аналитическая формула для SE и она надежна.</li>
+</ul>
+</div></div>
+</section>
+<section id="смысл-95-доверительного-интервала" class="slide level2">
+<h2>Смысл 95% доверительного интервала</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/gg-many-lims-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><p>Для примера возьмем данные из объекта <code>population</code>. Здесь известно, что <span class="math inline">\(\mu = 170\)</span>.</p></li>
+<li><p>Симулируем взятие многих выборок из этой генеральной совокупности.</p></li>
+<li><p>Среднее в генеральной совокупности — это фиксированная величина (она либо попала в интервал, либо нет.</p></li>
+<li><p>Доверительный интервал — случайная величина.</p></li>
+<li><p>В <em>повторных выборках</em> одинакового объема <span class="math inline">\(\approx 95\%\)</span> всех доверительных интервалов “накроют” истинное среднее значение.</p></li>
+</ul>
+</div></div>
+</section>
+<section id="расчет-и-изображение-доверительного-интервала-в-r" class="slide level2">
+<h2>Расчет и изображение доверительного интервала в R</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="" aria-label="1"></a><span class="do">## </span></span>
+<span id="cb46-2"><a href="" aria-label="2"></a>.mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(my_sample)</span>
+<span id="cb46-3"><a href="" aria-label="3"></a>.n <span class="ot">&lt;-</span> <span class="fu">length</span>(my_sample)</span>
+<span id="cb46-4"><a href="" aria-label="4"></a>SE <span class="ot">&lt;-</span> <span class="fu">sd</span>(my_sample) <span class="sc">/</span> <span class="fu">sqrt</span>(.n)</span>
+<span id="cb46-5"><a href="" aria-label="5"></a>t_crit <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="at">p =</span> <span class="fl">0.975</span>, <span class="at">df =</span> .n <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb46-6"><a href="" aria-label="6"></a>err <span class="ot">&lt;-</span> t_crit <span class="sc">*</span> SE</span>
+<span id="cb46-7"><a href="" aria-label="7"></a>err</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.236774</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="" aria-label="1"></a>.mean <span class="sc">-</span> err</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 164.0432</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="" aria-label="1"></a>.mean <span class="sc">+</span> err</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 170.5168</code></pre>
+</div>
+</div>
+<p>Результаты записываем в тексте работы аот так <span class="math inline">\(167.3 \pm 3.2\)</span> (<span class="math inline">\(\pm SE\)</span>)</p>
+</section></section>
+<section>
+<section id="тестирование-статистических-гипотез" class="title-slide slide level1 center inverse">
+<h1>Тестирование статистических гипотез</h1>
+
+</section>
+<section id="сравнение-выборок" class="slide level2">
+<h2>Сравнение выборок</h2>
+<p>Различия между выборками не всегда видны невооружённым глазом.</p>
+<p><img data-src="images/tres-caracoles-by-Alberto-Villen-on-freeimages.com.jpg"> <img data-src="images/tres-caracoles-by-Alberto-Villen-on-freeimages.com.jpg"></p>
+</section>
+<section id="нулевая-и-альтернативная-гипотезы" class="slide level2">
+<h2>Нулевая и альтернативная гипотезы</h2>
+<p>Это первый шаг</p>
+<p><img data-src="images/tres-caracoles-by-Alberto-Villen-on-freeimages.com.jpg"> <img data-src="images/tres-caracoles-by-Alberto-Villen-on-freeimages.com.jpg"></p>
+<div class="tiny">
+<p>tres caracoles by Alberto Villen on Freeimages.com</p>
+</div>
+<div class="fragment">
+<ul>
+<li><p>Нулевая гипотеза <span class="math inline">\(H_0\)</span> чаще всего формулируется как <strong>отсутствие различий</strong> между сравниваемыми объектами. Например: Улитки из обеих популяций одинакового размера</p></li>
+<li><p>Альтернативная гипотеза <span class="math inline">\(H_A\)</span> формулируется как <strong>присутствие различий</strong>, она обратна нулевой гипотезе, т.е. включает все остальные случаи. Например: Улитки из обеих популяций разного размера.</p></li>
+</ul>
+</div>
+</section>
+<section id="нулевая-и-альтернативная-гипотезы-это-два-мира" class="slide level2">
+<h2>Нулевая и альтернативная гипотезы — это “два мира”</h2>
+<p>Вне зависимости от нас, реальность может находиться в одном из двух состояний:</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><span class="math inline">\(H_0\)</span> верна, улитки одинаковы</li>
+</ul>
+<p><img data-src="images/tres-caracoles-by-Alberto-Villen-on-freeimages.com.jpg" style="width:45.0%"> <img data-src="images/tres-caracoles-by-Alberto-Villen-on-freeimages.com.jpg" style="width:45.0%"></p>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><span class="math inline">\(H_0\)</span> неверна, улитки различаются</li>
+</ul>
+<p><img data-src="images/tres-caracoles-by-Alberto-Villen-on-freeimages.com.jpg" style="width:45.0%"> <img data-src="images/tres-caracoles-by-Alberto-Villen-on-freeimages.com.jpg" style="width:30.0%"></p>
+</div></div>
+<p>После статистического теста мы принимаем решение о том, принять или отвергнуть <span class="math inline">\(H_0\)</span>. Но это решение не обязательно окажется верным. Возможно четыре исхода:</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>В мире где улитки одинаковы<br>
+(<span class="math inline">\(H_0\)</span> верна) мы можем: - принять <span class="math inline">\(H_0\)</span> (верное решение), - отвергнуть <span class="math inline">\(H_0\)</span> (ошибка).</p>
+</div><div class="column" style="width:50%;">
+<p>В мире где улитки различаются<br>
+(<span class="math inline">\(H_A\)</span> верна), мы можем: - принять <span class="math inline">\(H_0\)</span> (ошибка), - либо отвергнуть <span class="math inline">\(H_0\)</span> (верное решение).</p>
+</div></div>
+</section>
+<section id="верные-и-неверные-решения" class="slide level2">
+<h2>Верные и неверные решения</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Ошибка I рода: нашли то, чего нет</strong></p>
+</div><div class="column" style="width:50%;">
+<p><strong>Ошибка II рода: не нашли то, что было</strong></p>
+</div></div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;"><span class="math inline">\(H_0\)</span> верна</th>
+<th style="text-align: center;"><span class="math inline">\(H_0\)</span> неверна</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Отклонить H0</td>
+<td style="text-align: center;">Ошибка I рода с вероятностью <span class="math inline">\(\alpha\)</span><br>Ложно-положительный результат</td>
+<td style="text-align: center;">Верно</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Сохранить H0</td>
+<td style="text-align: center;">Верно</td>
+<td style="text-align: center;">Ошибка II рода с вероятностью <span class="math inline">\(\beta\)</span> <br> Ложно-отрицательный результат</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p>Пока мы будем говорить о том, как контролируют уровень <strong>Ошибок I рода</strong>. Про <strong>Ошибки II рода</strong> и <strong>Power analysis</strong> читайте дополнительную литературу.</p>
+</div>
+</section>
+<section id="тестирование-гипотез-тестовые-статистики" class="slide level2">
+<h2>Тестирование гипотез: Тестовые статистики</h2>
+<div class="fragment">
+<h4 id="формулируем-нулевую-и-альтернативную-гипотезы.">1. Формулируем нулевую и альтернативную гипотезы.</h4>
+<p>Гипотезы выражаются математически в виде тестовых статистик. На этом этапе мы делаем определенные допущения.</p>
+<h4 id="проверяем-условия-применимости-тестовой-статистики.">2. Проверяем <strong>условия применимости</strong> тестовой статистики.</h4>
+<h4 id="по-реальным-данным-вычисляем-эмпирическое-значение-тестовой-статистики.">3. По реальным данным вычисляем <strong>эмпирическое значение тестовой статистики</strong>.</h4>
+<p>Дальше мы должны ответить на вопрос:</p>
+<p><strong>Насколько вероятно получить <em>такое или более экстремальное</em> эмпирическое значение тестовой статистики, если верна нулевая гипотеза <span class="math inline">\(H_0\)</span>?</strong></p>
+<h4 id="строим-теоретическое-распределение-тестовой-статистики-для-случая-когда-верна-h_0-и-оцениваем-по-нему-p-value.">4. Строим теоретическое распределение тестовой статистики для случая, когда верна <span class="math inline">\(H_0\)</span>, и оцениваем по нему p-value.</h4>
+<h4 id="решаем-сохранить-или-отвергнуть-h_0.">5. Решаем сохранить или отвергнуть <span class="math inline">\(H_0\)</span>.</h4>
+<p>Увы, мы не сможем узнать, какая гипотеза верна, но поймем, насколько с ней согласуются исходные данные.</p>
+</div>
+</section>
+<section id="одновыборочный-t-тест" class="slide level2 center inverse">
+<h2>Одновыборочный <em>t</em>-тест</h2>
+</section>
+<section id="размер-кладки-черепах" class="slide level2">
+<h2>Размер кладки черепах</h2>
+<p>Разберемся с одновыборочным <span class="math inline">\(t\)</span>-тестом на вымышленном примере.</p>
+<p>Представьте, что в <a href="https://edis.ifas.ufl.edu/publication/UW441">одной статье</a> сказано, что средняя плодовитость черепах определенного вида — 8 яиц в кладке.</p>
+<p>В вашей выборке из <span class="math inline">\(35\)</span> черепах — <span class="math inline">\(\bar x = 9\)</span>, <span class="math inline">\(sd = 2\)</span>.</p>
+
+<img data-src="images/gopher-tortoise.jpg" class="r-stretch"><div class="small">
+<p>Gopher Tortoise by Judy Gallagher on Flickr</p>
+</div>
+</section>
+<section id="одновыборочный-t-тест-1" class="slide level2">
+<h2>Одновыборочный t-тест</h2>
+<ul>
+<li><span class="math inline">\(H_0: \mu = \mu_0\)</span> — Реальная средняя плодовитость черепах такая, как в статье.</li>
+<li><span class="math inline">\(H_A: \mu \ne \mu_0\)</span> — Средняя плодовитость отличается от того, что написано в статье.</li>
+</ul>
+<p><span class="math inline">\(\mu_0\)</span> — это какое-то конкретное значение. В нашей задаче это — 8 яиц в кладке.</p>
+<p><span class="math display">\[t = \cfrac{\bar x - \mu}{sd / \sqrt{n}}\]</span></p>
+<p>Если выполняется ЦПТ, то одновыборочная <span class="math inline">\(t\)</span>-статистика подчиняется <span class="math inline">\(t\)</span>-распределению с числом степеней свободы <span class="math inline">\(df = n - 1\)</span>.</p>
+<p>Условия применимости:</p>
+<ul>
+<li>Наблюдения в выборке должны быть независимы друг от друга.</li>
+<li>Объем выборки достаточно велик <strong>или</strong> величины нормально распределены.</li>
+</ul>
+<h3 id="задание-2">Задание</h3>
+<p>Проверьте условия применимости t-теста. Вычислите t и p.</p>
+</section>
+<section id="проверяем-нормально-ли-распределение" class="slide level2">
+<h2>Проверяем, нормально ли распределение</h2>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-39-1.png" width="960" class="r-stretch"><p>Нет оснований для сомнения, что наша выборка взята из генеральной совокупности с распределением, отличающимся от нормального.</p>
+</section>
+<section id="вычислим-наблюдаемое-значение-t-статистики" class="slide level2">
+<h2>Вычислим наблюдаемое значение <span class="math inline">\(t\)</span>-статистики</h2>
+<p><span class="math display">\[t = \cfrac{\bar x - \mu}{sd / \sqrt{n}}\]</span></p>
+<p>Средняя плодовитость в выборке из 35 черепах <span class="math inline">\(\bar x = 9\)</span>, стандартное отклонение <span class="math inline">\(s = 2\)</span>. В статье указана плодовитость <span class="math inline">\(8\)</span>.</p>
+<p><span class="math display">\[t = \cfrac{9 - 8}{2 / \sqrt{35}} = 2.96\]</span></p>
+</section>
+<section id="насколько-это-значение-согласуется-с-h_0" class="slide level2">
+<h2>Насколько это значение согласуется с <span class="math inline">\(H_0\)</span>?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-41-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p>При <span class="math inline">\(H_0\)</span> значение <span class="math inline">\(t\)</span> будет близко к нулю.</p>
+<p>Насколько необычны значения t меньше или больше <span class="math inline">\(\pm 2.96\)</span>?</p>
+</div></div>
+</section>
+<section id="достигаемый-уровень-значимости-или-p-value" class="slide level2">
+<h2>Достигаемый уровень значимости, или p-value</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-42-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p><strong>Достигаемый уровень значимости</strong>, или <strong>p-value</strong> — это вероятность получить значение <span class="math inline">\(|t|\)</span> больше данного <span class="math inline">\(|t_{empir}|\)</span>, если бы <span class="math inline">\(H_0\)</span> была справедлива.</p>
+</div></div>
+</section>
+<section id="достигаемый-уровень-значимости-p-value" class="slide level2">
+<h2>Достигаемый уровень значимости (<em>p</em>-value)</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-43-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p>Можно вычислить значение <span class="math inline">\(p\)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="" aria-label="1"></a><span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">pt</span>(<span class="fl">2.96</span>, <span class="at">df =</span> <span class="dv">35</span> <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.005571495</code></pre>
+</div>
+</div>
+<p>Если бы плодовитость не отличалось от указанной в статье, получить <span class="math inline">\(t\)</span> меньше или больше <span class="math inline">\(2.96\)</span> можно было бы с вероятностью <span class="math inline">\(p = 0.006\)</span>.</p>
+</div></div>
+</section>
+<section id="критический-уровень-значимости" class="slide level2">
+<h2>Критический уровень значимости</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-45-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p>Критический уровень значимости <span class="math inline">\(\alpha\)</span> — это порог для принятия решений.</p>
+<p>Обычно используют <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+<p><span class="math inline">\(\alpha\)</span> — это допустимая вероятность <strong>Ошибки I рода</strong> (найти отличия там, где их нет).</p>
+<p>Если <span class="math inline">\(p \le \alpha\)</span> — отвергаем <span class="math inline">\(H_0\)</span> и принимаем <span class="math inline">\(H_A\)</span>.</p>
+<p>Если <span class="math inline">\(p &gt; \alpha\)</span> — сохраняем <span class="math inline">\(H_0\)</span>, не можем ее отвергнуть.</p>
+</div></div>
+</section>
+<section id="принимаем-решение" class="slide level2">
+<h2>Принимаем решение</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-46-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p>Мы получили <span class="math inline">\(p &lt; \alpha\)</span>, поэтому отвергаем <span class="math inline">\(H_0\)</span> и принимаем <span class="math inline">\(H_A\)</span>.</p>
+<p>Указанная в статье плодовитость <strong>статистически значимо</strong> отличается от плодовитости в изученной нами популяции. Мы изучали что-то иное (другую генеральную совокупность)!</p>
+<p><em>At!</em> Лучше не использовать популярное словосочетание “<em>достоверно отличается</em>”. Достоверные события — это события, вероятность которых равна 1.</p>
+</div></div>
+</section>
+<section id="заблуждения-о-p-values" class="slide level2">
+<h2>Заблуждения о <em>p</em>-values</h2>
+<div class="fragment">
+<p>Правда ли, что <span class="math inline">\(p\)</span> — вероятность того, что верна сама <span class="math inline">\(H_0\)</span>?</p>
+</div>
+<div class="fragment">
+<ul>
+<li>Нет! Значение <span class="math inline">\(p\)</span> всегда считается <strong>при условии, что <span class="math inline">\(H_0\)</span> верна</strong>. Но <span class="math inline">\(H_0\)</span> может быть неверна.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Правда ли, что <span class="math inline">\(p\)</span> — это вероятность получить такое значение статистики при справедливой <span class="math inline">\(H_0\)</span>?</p>
+</div>
+<div class="fragment">
+<ul>
+<li>Нет! Вероятность вычисляется как площадь под участком кривой. Конкретное значение статистики — это точка и под ней нет площади.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Правда ли, что если <span class="math inline">\(p &gt; 0.05\)</span>, то различий между группами на самом деле нет?</p>
+</div>
+<div class="fragment">
+<ul>
+<li>Нет! Это значит, что имеющиеся данные не позволяют отвергнуть нулевую гипотезу. Различия могут быть.</li>
+</ul>
+</div>
+<div class="fragment">
+<p><em>p</em>-value — это всего лишь вероятность того, что <em>в мире, где справедлива <span class="math inline">\(H_0\)</span>,</em> при повторных выборках из той же генеральной совокупности значение выбранной статистики (например <em>t</em>) будет больше или равно наблюдаемого в нашей выборке.</p>
+<!-- ## Статистические ошибки при проверке гипотез {.center .inverse} -->
+<!-- ::: {.notes} -->
+<!-- Внимание. Кусок лекции про power откладываем до лучших времен. -->
+<!-- ::: -->
+<!-- ## Статистические ошибки при проверке гипотез -->
+<!-- ::: {.columns} -->
+<!-- ::: {.column width="50%"} -->
+<!-- **Ошибка I рода: нашли то, чего нет** -->
+<!-- ::: -->
+<!-- ::: {.column width="50%"} -->
+<!-- **Ошибка II рода: не нашли то, что было** -->
+<!-- ::: -->
+<!-- ::: -->
+<!-- |  | $H_0$ верна | $H_0$ неверна | -->
+<!-- |:-----:|:-----:|:-----:| -->
+<!-- | Отклонить H0 | Ошибка I рода с вероятностью $\alpha$</br>Ложно-положительный результат |     Верно | -->
+<!-- | Сохранить H0 | Верно | Ошибка II рода с вероятностью $\beta$ </br> Ложно-отрицательный результат | -->
+<!-- Как эти ошибки выглядят на графике? Как они взаимосвязаны? -->
+<!-- ```{r power_alpha, echo = FALSE, purl = FALSE} -->
+<!-- cols <- c('red', 'steelblue', 'green') -->
+<!-- br <- c('alpha', 'beta', '1 - beta') -->
+<!-- labs <- list(bquote(alpha), bquote(beta), bquote(1 - beta)) -->
+<!-- mappings <- factor(c('alpha', 'beta', 'power'), levels = c('alpha', 'beta', 'power'), labels = labs) -->
+<!-- names(cols) <- labs -->
+<!-- gg_H0 <- ggplot(data = data.frame(t = -7:7), aes(x = t)) + -->
+<!--   stat_function(fun = dt, args = list(df = n - 1), colour = 'steelblue', size = 1) + -->
+<!--   scale_x_continuous(breaks = -7:7) + -->
+<!--   coord_cartesian(ylim = c(0, 0.5), xlim = c(-3.6, 6.6)) + -->
+<!--   labs(y = 'Плотность вероятности') + -->
+<!--   theme(legend.position = c(0.8, 1), legend.background = element_blank(), legend.justification = c(0, 1)) -->
+<!-- nc <- (x - mu) / (s / sqrt(n)) -->
+<!-- gg_H0A <- gg_H0 + stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc), -->
+<!--                 geom = "line", colour = 'steelblue', size = 1, linetype = 2) + -->
+<!--   annotate('text', label = 'H[0]', parse = TRUE, x = -Inf, y = Inf, hjust = -0.5, vjust = 1.7, size = 5) + -->
+<!--   annotate('text', label = 'H[A]', parse = TRUE, x = Inf, y = Inf, hjust = 1.5, vjust = 1.7, size = 5) + -->
+<!--   annotate('path', x = c(-2.5, -0.5), y = c(0.43, 0.38), arrow = ar) + -->
+<!--   annotate('path', x = c(5.4, 3), y = c(0.43, 0.38), arrow = ar) -->
+<!-- gg_alpha <- gg_H0 + -->
+<!--   geom_vline(xintercept = qt(c(0.025, 0.975), df = n - 1), linetype = 2) + -->
+<!--   stat_function(geom = 'area', fun = dt, args = list(df = n - 1), -->
+<!--                 aes(fill = 'alpha'), xlim = c(-5, qt(0.025, df = n - 1)), alpha = 0.5) + -->
+<!--   stat_function(geom = 'area', fun = dt, args = list(df = n - 1), -->
+<!--                 aes(fill = 'alpha'), xlim = c(qt(0.975, df = n - 1), 5), alpha = 0.5) + -->
+<!--   scale_fill_manual('', values = cols, labels = labs) -->
+<!-- gg_nc <- gg_alpha + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc), -->
+<!--                 geom = "line", colour = 'steelblue', size = 1, linetype = 2) -->
+<!-- gg_beta <- gg_alpha + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc), -->
+<!--                 geom = "area", aes(fill = 'beta'), alpha = 0.7, -->
+<!--                 xlim = qt(p = c(0.0275, 0.975), df = n - 1)) + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc), -->
+<!--                 geom = "line", colour = "steelblue", size = 1, linetype = 2) + -->
+<!--   scale_fill_manual('', values = cols, labels = labs) -->
+<!-- gg_beta_1 <- gg_H0 + -->
+<!--   geom_vline(xintercept = qt(c(0.005, 0.995), df = n - 1), linetype = 2) + -->
+<!--   stat_function(geom = 'area', fun = dt, args = list(df = n - 1), -->
+<!--                 aes(fill = 'alpha'), xlim = c(-5, qt(0.005, df = n - 1)), alpha = 0.5) + -->
+<!--   stat_function(geom = 'area', fun = dt, args = list(df = n - 1), -->
+<!--                 aes(fill = 'alpha'), xlim = c(qt(0.995, df = n - 1), 5), alpha = 0.5) + -->
+<!--   scale_fill_manual('', values = cols, labels = labs) + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc), -->
+<!--                 geom = "area", aes(fill = 'beta'), alpha = 0.7, -->
+<!--                 xlim = qt(p = c(0.005, 0.995), df = n - 1)) + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc), -->
+<!--                 geom = "line", colour = "steelblue", size = 1, linetype = 2) + -->
+<!--   scale_fill_manual('', values = cols, labels = labs) -->
+<!-- p_nc <- pt(qt(p = c(0.0275, 0.975), df = n - 1), df = n - 1, ncp = nc) -->
+<!-- lims_nc <- qt(p = p_nc, df = n - 1, ncp = nc) -->
+<!-- gg_power <- gg_beta + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc), -->
+<!--                 geom = "area", aes(fill = '1 - beta'), alpha = 0.7, -->
+<!--                 xlim = c(lims_nc[2], 6)) + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc), -->
+<!--                 geom = "area", aes(fill = '1 - beta'), alpha = 0.7, -->
+<!--                 xlim = c(-6, lims_nc[1])) + -->
+<!--   scale_fill_manual('', values = cols, breaks = br, labels = labs) -->
+<!-- x_1 <- 7.4 -->
+<!-- nc_1 <- (x_1 - mu) / (s / sqrt(n)) -->
+<!-- p_nc_1 <- pt(qt(p = c(0.0275, 0.975), df = n - 1), df = n - 1, ncp = nc_1) -->
+<!-- lims_nc_1 <- qt(p = p_nc_1, df = n - 1, ncp = nc_1) -->
+<!-- gg_power_1 <- gg_alpha + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc_1), -->
+<!--                 geom = "area", aes(fill = 'beta'), alpha = 0.7, -->
+<!--                 xlim = qt(p = c(0.0275, 0.975), df = n - 1)) + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc_1), -->
+<!--                 geom = "line", colour = "steelblue", size = 1, linetype = 2) + -->
+<!--   scale_fill_manual('', values = cols, labels = labs) + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc_1), -->
+<!--                 geom = "area", aes(fill = '1 - beta'), alpha = 0.7, -->
+<!--                 xlim = c(lims_nc_1[2], 7)) + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc_1), -->
+<!--                 geom = "area", aes(fill = '1 - beta'), alpha = 0.7, -->
+<!--                 xlim = c(-7, lims_nc_1[1])) + -->
+<!--   scale_fill_manual('', values = cols, breaks = br, labels = labs) + -->
+<!--   annotate('segment', x = 0, y = 0.42, xend = nc_1, yend = 0.42, arrow = arb) + -->
+<!--   annotate('text', x = nc_1 / 2, y = 0.42, label = 'Эффект', vjust = -0.4) -->
+<!-- x_2 <- 5.93 -->
+<!-- nc_2 <- (x_2 - mu) / (s / sqrt(n)) -->
+<!-- p_nc_2 <- pt(qt(p = c(0.0275, 0.975), df = n - 1), df = n - 1, ncp = nc_2) -->
+<!-- lims_nc_2 <- qt(p = p_nc_2, df = n - 1, ncp = nc_2) -->
+<!-- gg_sm <- gg_H0 + -->
+<!--   geom_vline(xintercept = qt(c(0.025, 0.975), df = n - 1), linetype = 2) + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc_2), -->
+<!--                 geom = "line", colour = "steelblue", size = 1, linetype = 2) + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc_2), -->
+<!--                 geom = "area", aes(fill = '1 - beta'), alpha = 0.7, -->
+<!--                 xlim = c(lims_nc_2[2], 7)) + -->
+<!--   stat_function(fun = dt, -->
+<!--                 args = list(df = n - 1, ncp = nc_2), -->
+<!--                 geom = "area", aes(fill = '1 - beta'), alpha = 0.7, -->
+<!--                 xlim = c(-7, lims_nc_2[1])) + -->
+<!--   scale_fill_manual('', values = cols, breaks = br, labels = labs) + -->
+<!--   geom_vline(xintercept = 0) + -->
+<!--   geom_vline(xintercept = nc_2, linetype = 'dotted') + -->
+<!--   annotate('segment', x = 0, y = 0.42, xend = nc_2, yend = 0.42, size = 2, colour = 'red') + -->
+<!--   annotate('segment', x = 0, y = 0.45, xend = qt(p = 0.975, df = n - 1), yend = 0.45, size = 2, colour = 'orange') + -->
+<!--   annotate('text', x = qt(p = 0.975, df = n - 1) / 2, y = 0.45, label = 'M', vjust = -0.4) + -->
+<!--   annotate('text', x = -3, y = 0.01, label = 'S', vjust = -0.4) + -->
+<!--   coord_cartesian(ylim = c(0, 0.5), xlim = c(-3.6, 3.6)) -->
+<!-- ``` -->
+<!-- ## Можно построить теоретические распределения при $H_0$ и $H_A$ -->
+<!-- ```{r echo = FALSE, purl = FALSE, opts.label='fig.wide'} -->
+<!-- gg_H0A -->
+<!-- ``` -->
+<!-- Распределение статистики, когда справедлива $H_0$, нам уже знакомо — его мы используем в тестах. -->
+<!-- Но может быть справедлива $H_A$ и ее тоже можно описать своим распределением. -->
+<!-- При помощи этих распределений можно определить вероятность ошибок различных типов. -->
+<!-- ## Ошибка I рода — найти различия там, где их нет -->
+<!-- ```{r echo = FALSE, purl = FALSE, opts.label='fig.wide'} -->
+<!-- gg_nc -->
+<!-- ``` -->
+<!-- $\alpha$ (критический уровень значимости) — это вероятность ошибки I рода. -->
+<!-- Если $H_0$ справедлива, то при $\alpha = 0.05$ мы отвергаем ее с 5% вероятностью. -->
+<!-- Чтобы снизить вероятность таких ошибок, можно уменьшить $\alpha$. -->
+<!-- ## Ошибка II рода — не найти различий, где они есть -->
+<!-- ```{r echo = FALSE, purl = FALSE, opts.label='fig.wide'} -->
+<!-- plot_grid(gg_beta, gg_beta_1, ncol = 2) -->
+<!-- ``` -->
+<!-- $\beta$ — вероятность ошибки II рода. -->
+<!-- Считается, что допустимо $\beta \le 0.2$, но часто про нее забывают. -->
+<!-- Если мы уменьшаем $\alpha$ (график справа), то возрастает $\beta$. -->
+<!-- ## Мощность теста — вероятность найти различия, если они есть -->
+<!-- ```{r echo = FALSE, purl = FALSE, opts.label='fig.wide'} -->
+<!-- plot_grid(gg_power, gg_power_1, ncol = 2) -->
+<!-- ``` -->
+<!-- $Power = 1 - \beta$ — мощность теста. -->
+<!-- Хорошо, когда мощность не меньше $0.8$. -->
+<!-- Мощность теста зависит от величины наблюдаемого эффекта (от величины различий). -->
+<!-- ## С увеличением объема выборки растет мощность теста -->
+<!-- ```{r echo=FALSE, purl=FALSE, opts.label='fig.wide.taller'} -->
+<!-- gen_pwr_vs_n <- function(d = c(0.2, 0.5, 0.8), a = c(0.05, 0.01), n = 150){ -->
+<!--   if (!require(pwr)) { install.packages("pwr"); library("pwr") } -->
+<!--   n <- 1:n -->
+<!--   t.test.power.effect <- -->
+<!--     as.data.frame(do.call("cbind", lapply(1:length(d), function(i){ -->
+<!--       sapply(1:length(a), function(k){ -->
+<!--         sapply(1:length(n), function(j){ -->
+<!--           power.t.test(n = n[j], d = d[i], sig.level = a[k], power = NULL, -->
+<!--                        type = "two.sample")$power -->
+<!--         }) -->
+<!--       }) -->
+<!--     }))) -->
+<!--   t.test.power.effect[is.na(t.test.power.effect)] <- 0 -->
+<!--   if (!require(reshape2)) { install.packages("reshape2"); library("reshape2") } -->
+<!--   measured <- length(d) * length(a) -->
+<!--   t.test.power.effect <- melt(t.test.power.effect, measure.vars = 1:measured) -->
+<!--   nms <- expand.grid(size = n, sig.level = a, effect = d) -->
+<!--   t.test.power.effect <- cbind(t.test.power.effect, nms) -->
+<!--   t.test.power.effect <- t.test.power.effect[, -1] -->
+<!--   return(t.test.power.effect) -->
+<!-- } -->
+<!-- dat <- gen_pwr_vs_n(n = 150) -->
+<!-- dat$sig.level <- factor(dat$sig.level, levels = c(0.01, 0.05), -->
+<!--                         labels = c("alpha == 0.01", "alpha == 0.05")) -->
+<!-- dat$effect <- factor(dat$effect, levels = c(0.2, 0.5, 0.8), -->
+<!--                      labels = c("Слабый эффект", "Умеренный эффект", "Сильный эффект")) -->
+<!-- pwr_size_alpha_d <- ggplot(data = dat, aes(x = size, y = value, color = sig.level)) + -->
+<!--   geom_line(size = 1) + facet_wrap(~ effect) + -->
+<!--   scale_colour_manual(name = "Уровень\nзначимости", -->
+<!--                       limits = c("alpha == 0.05", "alpha == 0.01"), -->
+<!--                       values = c('steelblue', 'red'), -->
+<!--                       labels = c(bquote(alpha == 0.05), bquote(alpha == 0.01))) + -->
+<!--   labs(x = "Объем выборки", y = "Мощность") + -->
+<!--   scale_y_continuous(breaks = seq(0, 1, 0.2)) + -->
+<!--   geom_hline(yintercept = 0.8, linetype = 2) + -->
+<!--   ggtitle("Мощность двухвыборочного t-теста") + -->
+<!--   theme(legend.key = element_blank(), -->
+<!--         axis.line = element_line(colour = "black")) -->
+<!-- pwr_size_alpha_d -->
+<!-- ``` -->
+</div>
+</section>
+<section id="двухвыборочный-t-тест" class="slide level2 center inverse">
+<h2>Двухвыборочный t-тест</h2>
+</section>
+<section id="гипотезы-в-двухвыборочном-t-тесте-и-тестовая-статистика" class="slide level2">
+<h2>Гипотезы в двухвыборочном <span class="math inline">\(t\)</span>-тесте и тестовая статистика</h2>
+<p><span class="math inline">\(H_0: \mu_1 - \mu_2 = 0\)</span> — средние значения не различаются в двух группах</p>
+<p><span class="math inline">\(H_A: \mu_1 - \mu_2 \ne 0\)</span> — средние значения различаются</p>
+<p>Т.е. нас интересует <strong>разность выборочных средних</strong>.</p>
+<p>Ее ожидаемое значение при <span class="math inline">\(H_0\)</span> будет 0.</p>
+<p>t-тест в общем виде выглядит так</p>
+<p><span class="math display">\[t = \frac{\text{Наблюдаемая величина - Ожидаемое значение}}{\text{Стандартная ошибка}}\]</span></p>
+</section>
+<section id="t-тест-и-его-разновидности" class="slide level2">
+<h2>t-тест и его разновидности</h2>
+<p>Двухвыборочный t-тест используется для проверки значимости различий между средними</p>
+<p><span class="math display">\[t =  \frac{\bar{x}_1 - \bar{x}_2}{SE_{\bar{x}_1 - \bar{x}_2}}\]</span></p>
+<div class="fragment">
+<p><span class="math inline">\(SE_{\bar{x}_1 - \bar{x}_2}\)</span> — стандартная ошибка разности двух средних, может рассчитываться по-разному</p>
+<ul>
+<li>t-тест Стьюдента — если считать, что дисперсии в группах равны</li>
+<li>t-тест Уэлча — если считать, что дисперсии могут быть разными</li>
+</ul>
+</div>
+</section>
+<section id="стандартная-ошибка-разности-средних-в-t-тесте-стьюдента" class="slide level2">
+<h2>Стандартная ошибка разности средних в t-тесте Стьюдента</h2>
+<p>Student 1908</p>
+<p>Если группы независимы и дисперсии в них равны, то по центральной предельной теореме</p>
+<p><span class="math display">\[SE_{\bar{x}_1 - \bar{x}_2} = \sqrt{\frac{\sigma^2}{n_1} + \frac{\sigma^2}{n_2}} \approx \sqrt{\frac{sd^2}{n_1} + \frac{sd^2}{n_2}}\]</span></p>
+<p><span class="math inline">\(sd^2 = \cfrac{(n_1 - 1)sd^2_1 + (n_2 - 1)sd^2_2}{n_1 + n_2 - 2}\)</span> — это <strong>обобщенная дисперсия</strong> по двум выборкам.</p>
+<p>Результирующая <span class="math inline">\(t\)</span>-статистика подчиняется <span class="math inline">\(t\)</span>-распределению с <span class="math inline">\(df = n_1 + n_2 - 2\)</span>.</p>
+<p>Осторожно, равенство дисперсий в группах — это часто нереалистичное предположение!</p>
+</section>
+<section id="стандартная-ошибка-разности-средних-в-t-тесте-уэлча" class="slide level2">
+<h2>Стандартная ошибка разности средних в t-тесте Уэлча</h2>
+<p>Если группы независимы и дисперсии в них неизвестны, то получается</p>
+<p><span class="math display">\[SE_{\bar{x}_1 - \bar{x}_2} = \sqrt{\frac{\sigma^2_1}{n_1} + \frac{\sigma^2_2}{n_2}} \approx \sqrt{\frac{sd^2_1}{n_1} + \frac{sd^2_2}{n_2}}\]</span></p>
+<div class="fragment">
+<p>Проблема в том, что эта величина <strong>лишь приблизительно следует t-распределению</strong>, если считать его степени свободы как обычно для двух групп <span class="math inline">\(df = n_1 + n_2 - 2\)</span>.</p>
+<p>Это из-за того, что мы оцениваем <strong>две</strong> дисперсии при помощи их стандартных отклонений.</p>
+</div>
+</section>
+<section id="приблизительное-число-степеней-свободы" class="slide level2">
+<h2>Приблизительное число степеней свободы</h2>
+<p>Можно рассчитать по уравнению Уэлча-Саттеруэйта. Это решит проблему.</p>
+<p><span class="math display">\[df_{Welch-Satterthwaite} \approx \cfrac{\bigg(\cfrac{sd^2_1}{n_1} + \cfrac{sd^2_2}{n_2}\bigg)^2}{\cfrac{1}{n_1 - 1}\bigg(\cfrac{sd_1^2}{n_1}\bigg)^2 + \cfrac{1}{n_2 - 1}\bigg(\cfrac{sd_2^2}{n_2}\bigg)^2}\]</span></p>
+<p>t-тестом Уэлча можно пользоваться, даже если дисперсии равны.</p>
+<p>Он немного консервативнее, чем тест Стьюдента.</p>
+</section>
+<section id="условия-применимости-двухвыборочного-t-теста" class="slide level2">
+<h2>Условия применимости двухвыборочного t-теста</h2>
+<p>Почти такие же, как условия справедливости ЦПТ</p>
+<ul>
+<li>Наблюдения независимы друг от друга.</li>
+<li>Выборки независимы друг от друга (новое условие).</li>
+<li>Объем выборки достаточно велик или величины нормально распределены.</li>
+</ul>
+</section>
+<section id="двухвыборочный-t-тест-в-r" class="slide level2 center inverse">
+<h2>Двухвыборочный t-тест в R</h2>
+</section>
+<section id="пример-гормоны-и-артериальная-гипертензия" class="slide level2">
+<h2>Пример: Гормоны и артериальная гипертензия</h2>
+<p>Синдром Кушинга — это нарушения уровня артериального давления, вызванные гиперсекрецией кортизола надпочечниками.</p>
+<p>В датасете <code>Cushings</code> (пакет <code>MASS</code>) записаны данные о секреции двух метаболитов при разных типах синдрома (данные из кн. Aitchison, Dunsmore, 1975).</p>
+<ul>
+<li><code>Tetrahydrocortisone</code> — секреция тетрагидрокортизона с мочой (мг/сут.)</li>
+<li><code>Pregnanetriol</code> — секреция прегнантриола с мочой (мг/сут.)</li>
+<li><code>Type</code> — тип синдрома:
+<ul>
+<li><code>a</code> — аденома</li>
+<li><code>b</code> — двусторонняя гиперплазия</li>
+<li><code>c</code> — карцинома</li>
+<li><code>u</code> — не известно</li>
+</ul></li>
+</ul>
+<p>Давайте сравним секрецию тетрагидрокортизона при аденоме и двусторонней гиперплазии надпочечников. Различается ли она?</p>
+</section>
+<section id="открываем-данные" class="slide level2">
+<h2>Открываем данные</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="" aria-label="1"></a><span class="fu">library</span>(MASS)</span>
+<span id="cb54-2"><a href="" aria-label="2"></a><span class="fu">data</span>(<span class="st">"Cushings"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Все ли правильно открылось?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="" aria-label="1"></a><span class="fu">head</span>(Cushings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Tetrahydrocortisone Pregnanetriol Type
+a1                 3.1         11.70    a
+a2                 3.0          1.30    a
+a3                 1.9          0.10    a
+a4                 3.8          0.04    a
+a5                 4.1          1.10    a
+a6                 1.9          0.40    a</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="" aria-label="1"></a><span class="fu">str</span>(Cushings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   27 obs. of  3 variables:
+ $ Tetrahydrocortisone: num  3.1 3 1.9 3.8 4.1 1.9 8.3 3.8 3.9 7.8 ...
+ $ Pregnanetriol      : num  11.7 1.3 0.1 0.04 1.1 0.4 1 0.2 0.6 1.2 ...
+ $ Type               : Factor w/ 4 levels "a","b","c","u": 1 1 1 1 1 1 2 2 2 2 ...</code></pre>
+</div>
+</div>
+</section>
+<section id="знакомимся-с-данными" class="slide level2">
+<h2>Знакомимся с данными</h2>
+<p>Есть ли пропущенные значения?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="" aria-label="1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(Cushings))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Tetrahydrocortisone       Pregnanetriol                Type 
+                  0                   0                   0 </code></pre>
+</div>
+</div>
+<p>Каковы объемы выборки в каждой группе?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="" aria-label="1"></a><span class="fu">table</span>(Cushings<span class="sc">$</span>Type)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ a  b  c  u 
+ 6 10  5  6 </code></pre>
+</div>
+</div>
+<p>Обратите внимание, объемы выборок <strong>маленькие</strong>.</p>
+</section>
+<section id="проверяем-условия-применимости" class="slide level2">
+<h2>Проверяем условия применимости…</h2>
+<ol type="1">
+<li>Наблюдения независимы друг от друга?</li>
+</ol>
+<ul>
+<li>Да, независимы. Это случайная выборка.</li>
+</ul>
+<ol start="2" type="1">
+<li>Выборки независимы друг от друга?</li>
+</ol>
+<ul>
+<li>Да, независимы. В группах разные люди (естественно, т.к. тип синдрома у человека может быть только какой-то один).</li>
+</ul>
+<ol start="3" type="1">
+<li>Объем выборки достаточно велик или величины нормально распределены?</li>
+</ol>
+<ul>
+<li>Объем выборки мал</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="" aria-label="1"></a><span class="fu">table</span>(Cushings<span class="sc">$</span>Type)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ a  b  c  u 
+ 6 10  5  6 </code></pre>
+</div>
+</div>
+<p>Нужно проверить форму распределения в обеих группах.</p>
+</section>
+<section id="нормально-ли-распределены-концентрации-тетрагидрокортизона-в-группах" class="slide level2">
+<h2>Нормально ли распределены концентрации тетрагидрокортизона в группах?</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="" aria-label="1"></a><span class="fu">library</span>(car)</span>
+<span id="cb65-2"><a href="" aria-label="2"></a><span class="fu">qqPlot</span>(Cushings<span class="sc">$</span>Tetrahydrocortisone[Cushings<span class="sc">$</span>Type <span class="sc">==</span> <span class="st">'a'</span>])</span>
+<span id="cb65-3"><a href="" aria-label="3"></a><span class="fu">qqPlot</span>(Cushings<span class="sc">$</span>Tetrahydrocortisone[Cushings<span class="sc">$</span>Type <span class="sc">==</span> <span class="st">'b'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-53-1.png" width="960" class="r-stretch"><p>Удовлетворительно. При таких малых объемах выборки сложно ожидать лучшего.</p>
+</section>
+<section id="двухвыборочный-t-тест-в-r-способ-1" class="slide level2">
+<h2>Двухвыборочный t-тест в R: способ 1</h2>
+<p>Сравним секрецию тетрагидрокортизона при помощи <strong>двухвыборочного</strong> t-теста.</p>
+<pre><code>t.test(x = значения_в_гр.1,
+       y = значения_в_гр.2)</code></pre>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="" aria-label="1"></a>tt <span class="ot">&lt;-</span> <span class="fu">t.test</span>(<span class="at">x =</span> Cushings<span class="sc">$</span>Tetrahydrocortisone[Cushings<span class="sc">$</span>Type <span class="sc">==</span> <span class="st">'a'</span>],</span>
+<span id="cb67-2"><a href="" aria-label="2"></a>             <span class="at">y =</span> Cushings<span class="sc">$</span>Tetrahydrocortisone[Cushings<span class="sc">$</span>Type <span class="sc">==</span> <span class="st">'b'</span>])</span>
+<span id="cb67-3"><a href="" aria-label="3"></a>tt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Cushings$Tetrahydrocortisone[Cushings$Type == "a"] and Cushings$Tetrahydrocortisone[Cushings$Type == "b"]
+t = -4.1499, df = 10.685, p-value = 0.001719
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -7.988307 -2.438360
+sample estimates:
+mean of x mean of y 
+ 2.966667  8.180000 </code></pre>
+</div>
+</div>
+</section>
+<section id="опишем-результаты" class="slide level2">
+<h2>Опишем результаты</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Cushings$Tetrahydrocortisone[Cushings$Type == "a"] and Cushings$Tetrahydrocortisone[Cushings$Type == "b"]
+t = -4.1499, df = 10.685, p-value = 0.001719
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -7.988307 -2.438360
+sample estimates:
+mean of x mean of y 
+ 2.966667  8.180000 </code></pre>
+</div>
+</div>
+<ul>
+<li>Секреция тетрагидрокортизона значимо различается у пациентов с аденомой и двусторонней гиперплазией надпочечников (<span class="math inline">\(t_{10.69} = -4.15\)</span>, <span class="math inline">\(p = &lt; 0.05\)</span>)</li>
+</ul>
+<p>Можно указать в скобках не сравнение с <span class="math inline">\(\alpha\)</span>, а само значение <span class="math inline">\(p\)</span>: (<span class="math inline">\(t_{10.69} = -4.15\)</span>, <span class="math inline">\(p = 0.0017\)</span>).</p>
+<p>Только не надо безумствовать и указывать слишком много знаков…</p>
+</section>
+<section id="двухвыборочный-t-тест-в-r-способ-2" class="slide level2">
+<h2>Двухвыборочный t-тест в R, способ 2</h2>
+<p>Перепишите вызов функции t.test с использованием другого шаблона вызова (с использованием формулы).</p>
+<p><code>t.test(formula = что_зависит ~ группы, data = данные)</code></p>
+<p>Второй вариант синтаксиса можно использовать только, если у вас есть только две группы. Если групп больше, то можно отфильтровать нужные с помощью логического вектора.</p>
+<pre><code>t.test(formula = что_зависит ~ группы, data = данные,
+       subset = логический_вектор)</code></pre>
+</section>
+<section id="решение-двухвыборочный-t-тест-в-r-способ-2" class="slide level2">
+<h2>Решение: Двухвыборочный t-тест в R, способ 2</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="" aria-label="1"></a>tt <span class="ot">&lt;-</span> <span class="fu">t.test</span>(<span class="at">formula =</span> Tetrahydrocortisone <span class="sc">~</span> Type, <span class="at">data =</span> Cushings,</span>
+<span id="cb71-2"><a href="" aria-label="2"></a>       <span class="at">subset =</span> Cushings<span class="sc">$</span>Type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">'a'</span>, <span class="st">'b'</span>))</span>
+<span id="cb71-3"><a href="" aria-label="3"></a></span>
+<span id="cb71-4"><a href="" aria-label="4"></a>tt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Результаты точно такие же, естественно.</p>
+</section>
+<section id="задание-3" class="slide level2">
+<h2>Задание</h2>
+<p>Посмотрите структуру результатов (<code>tt</code>) при помощи функции <code>str()</code> и извлеките из них:</p>
+<ul>
+<li>степени свободы</li>
+<li>уровень значимости</li>
+<li>значение t-критерия</li>
+</ul>
+</section>
+<section id="решение-что-спрятано-в-результатах" class="slide level2">
+<h2>Решение: Что спрятано в результатах?</h2>
+<p>Как называются отдельные элементы результатов можно узнать, посмотрев их структуру при помощи функции <code>str()</code></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="" aria-label="1"></a><span class="fu">str</span>(tt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>List of 10
+ $ statistic  : Named num -4.15
+  ..- attr(*, "names")= chr "t"
+ $ parameter  : Named num 10.7
+  ..- attr(*, "names")= chr "df"
+ $ p.value    : num 0.00172
+ $ conf.int   : num [1:2] -7.99 -2.44
+  ..- attr(*, "conf.level")= num 0.95
+ $ estimate   : Named num [1:2] 2.97 8.18
+  ..- attr(*, "names")= chr [1:2] "mean of x" "mean of y"
+ $ null.value : Named num 0
+  ..- attr(*, "names")= chr "difference in means"
+ $ stderr     : num 1.26
+ $ alternative: chr "two.sided"
+ $ method     : chr "Welch Two Sample t-test"
+ $ data.name  : chr "Cushings$Tetrahydrocortisone[Cushings$Type == \"a\"] and Cushings$Tetrahydrocortisone[Cushings$Type == \"b\"]"
+ - attr(*, "class")= chr "htest"</code></pre>
+</div>
+</div>
+</section>
+<section id="решение-можно-получить-элементы-результатов-в-виде-отдельных-чисел" class="slide level2">
+<h2>Решение: Можно получить элементы результатов в виде отдельных чисел</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="" aria-label="1"></a>tt<span class="sc">$</span>parameter</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      df 
+10.68512 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="" aria-label="1"></a>tt<span class="sc">$</span>p.value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.00171934</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="" aria-label="1"></a>tt<span class="sc">$</span>statistic</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        t 
+-4.149899 </code></pre>
+</div>
+</div>
+</section>
+<section id="график-со-средними-и-доверительными-интервалами" class="slide level2">
+<h2>График со средними и доверительными интервалами</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="" aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> Cushings[Cushings<span class="sc">$</span>Type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">'a'</span>, <span class="st">'b'</span>), ],</span>
+<span id="cb80-2"><a href="" aria-label="2"></a>       <span class="fu">aes</span>(<span class="at">x =</span> Type, <span class="at">y =</span> Tetrahydrocortisone)) <span class="sc">+</span></span>
+<span id="cb80-3"><a href="" aria-label="3"></a>  <span class="fu">stat_summary</span>(<span class="at">fun.data =</span> mean_cl_normal)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-59-1.png" width="960" class="r-stretch"></section>
+<section id="пример-применнеия-двухвыборочного-t-теста" class="slide level2 center inverse">
+<h2>Пример применнеия двухвыборочного t-теста</h2>
+</section>
+<section id="задание-4" class="slide level2">
+<h2>Задание</h2>
+<p>Файл <code>aml.csv</code> содержит данные о влиянии регулярной химиотерапии на продолжительность ремиссии.</p>
+<p>Прочитаем эти данные</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="" aria-label="1"></a>rem <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="at">file =</span> <span class="st">"data/aml.csv"</span>, <span class="at">header =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb81-2"><a href="" aria-label="2"></a><span class="fu">head</span>(rem)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  time group
+1    9     1
+2   13     1
+3   13     1
+4   18     1
+5   23     1
+6   28     1</code></pre>
+</div>
+</div>
+<ul>
+<li>В переменной <code>time</code> представлена продолжительность ремиссии в днях.</li>
+<li><code>group</code> указывает, к какой экспериментальной группе принадлежал пациент. В группе 1 проводилась регулярная химиотерапия, в группе 2 — нет.</li>
+</ul>
+<p>Ваша задача сравнить эти группы с помощью t-теста.</p>
+</section>
+<section id="решение-разведочный-анализ" class="slide level2">
+<h2>Решение: Разведочный анализ</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="" aria-label="1"></a><span class="fu">str</span>(rem)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   23 obs. of  2 variables:
+ $ time : int  9 13 13 18 23 28 31 34 45 48 ...
+ $ group: int  1 1 1 1 1 1 1 1 1 1 ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="" aria-label="1"></a>rem<span class="sc">$</span>group <span class="ot">&lt;-</span> <span class="fu">factor</span>(rem<span class="sc">$</span>group, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"therapy"</span>, <span class="st">"control"</span>))</span>
+<span id="cb85-2"><a href="" aria-label="2"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(rem))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> time group 
+    0     0 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="" aria-label="1"></a><span class="fu">table</span>(rem<span class="sc">$</span>group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+therapy control 
+     11      12 </code></pre>
+</div>
+</div>
+</section>
+<section id="решение-проверка-условий-применимости" class="slide level2">
+<h2>Решение: Проверка условий применимости</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="" aria-label="1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb89-2"><a href="" aria-label="2"></a><span class="fu">qqPlot</span>(rem<span class="sc">$</span>time[rem<span class="sc">$</span>group <span class="sc">==</span> <span class="st">"therapy"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 11  1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="" aria-label="1"></a><span class="fu">qqPlot</span>(rem<span class="sc">$</span>time[rem<span class="sc">$</span>group <span class="sc">==</span> <span class="st">"control"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 12 11</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="" aria-label="1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-62-1.png" width="960" class="r-stretch"></section>
+<section id="решение-проверка-условий-применимости-1" class="slide level2">
+<h2>Решение: Проверка условий применимости</h2>
+<p>Есть отскакивающее значение в группе <code>therapy</code>, в этой группе оно 11 по порядку (видно на <code>qqPlot()</code>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="" aria-label="1"></a>rem<span class="sc">$</span>time[rem<span class="sc">$</span>group <span class="sc">==</span> <span class="st">"therapy"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]   9  13  13  18  23  28  31  34  45  48 161</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="" aria-label="1"></a>rem<span class="sc">$</span>time[rem<span class="sc">$</span>group <span class="sc">==</span> <span class="st">"therapy"</span>][<span class="dv">11</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 161</code></pre>
+</div>
+</div>
+<p>Пусть в этом случае это вполне реальное наблюдение, но это значение придется исключить, т.к. t-тест не устойчив к выбросам.</p>
+</section>
+<section id="решение-двухвыборочный-t-тест" class="slide level2">
+<h2>Решение: Двухвыборочный t-тест</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="" aria-label="1"></a>tt <span class="ot">&lt;-</span> <span class="fu">t.test</span>(<span class="at">formula =</span> time <span class="sc">~</span> group, <span class="at">data =</span> rem,</span>
+<span id="cb98-2"><a href="" aria-label="2"></a>             <span class="at">subset =</span> rem<span class="sc">$</span>time <span class="sc">!=</span> <span class="dv">161</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Или то же самое:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="" aria-label="1"></a>tt <span class="ot">&lt;-</span> <span class="fu">t.test</span>(<span class="at">x =</span> rem<span class="sc">$</span>time[rem<span class="sc">$</span>group <span class="sc">==</span> <span class="st">'therapy'</span>][<span class="sc">-</span><span class="dv">11</span>],</span>
+<span id="cb99-2"><a href="" aria-label="2"></a>             <span class="at">y =</span> rem<span class="sc">$</span>time[rem<span class="sc">$</span>group <span class="sc">==</span> <span class="st">'control'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="решение-результаты-двухвыборочного-t-теста" class="slide level2">
+<h2>Решение: Результаты двухвыборочного t-теста</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="" aria-label="1"></a>tt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  rem$time[rem$group == "therapy"][-11] and rem$time[rem$group == "control"]
+t = 0.83114, df = 19.685, p-value = 0.4159
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -7.486117 17.386117
+sample estimates:
+mean of x mean of y 
+    26.20     21.25 </code></pre>
+</div>
+</div>
+<ul>
+<li>Не найдено значимых различий продолжительности ремиссии у пациентов после регулярной лучевой терапии и обычного лечения (<span class="math inline">\(t_{19.68} = 0.83\)</span>, <span class="math inline">\(p = 0.416\)</span>).</li>
+</ul>
+</section>
+<section id="решение-график-со-средними-и-доверительными-интервалами" class="slide level2">
+<h2>Решение: График со средними и доверительными интервалами</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="" aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> rem[rem<span class="sc">$</span>time <span class="sc">!=</span> <span class="dv">161</span>, ], <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(group), <span class="at">y =</span> time)) <span class="sc">+</span></span>
+<span id="cb102-2"><a href="" aria-label="2"></a>  <span class="fu">stat_summary</span>(<span class="at">fun.data =</span> mean_cl_normal)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-67-1.png" width="960" class="r-stretch"></section></section>
+<section>
+<section id="парный-t-тест" class="title-slide slide level1 center inverse">
+<h1>Парный t-тест</h1>
+
+</section>
+<section id="пример-снотворное" class="slide level2">
+<h2>Пример: Снотворное</h2>
+<p>В датасете <code>sleep</code> содержатся данные об увеличении продолжительности сна по сравнению с контролем после применения двух снотворных препаратов (Cushny, Peebles, 1905, Student, 1908)</p>
+<p>Одинаково ли два снотворных влияют на увеличение продолжительности сна?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="" aria-label="1"></a><span class="fu">data</span>(sleep)</span>
+<span id="cb103-2"><a href="" aria-label="2"></a><span class="fu">head</span>(sleep)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  extra group ID
+1   0.7     1  1
+2  -1.6     1  2
+3  -0.2     1  3
+4  -1.2     1  4
+5  -0.1     1  5
+6   3.4     1  6</code></pre>
+</div>
+</div>
+</section>
+<section id="проверяем-условия-применимости-1" class="slide level2">
+<h2>Проверяем условия применимости…</h2>
+<ol type="1">
+<li>Наблюдения независимы друг от друга?</li>
+</ol>
+<ul>
+<li>Да, независимы. Это случайная выборка людей.</li>
+</ul>
+<ol start="2" type="1">
+<li>Выборки независимы друг от друга?</li>
+</ol>
+<ul>
+<li><strong>Нет!</strong> В группах одни и те же люди (10 человек, каждый пил оба снотворных). <strong>ОСТОРОЖНО</strong>. Эти данные НЕ ПОДХОДЯТ для двухвыборочного t-теста, т.к. группы не являются взаимно независимыми. Нужно использовать <strong>парный</strong> t-тест.</li>
+</ul>
+<ol start="3" type="1">
+<li>Объем выборки достаточно велик или величины нормально распределены?</li>
+</ol>
+<ul>
+<li>Объем выборки мал</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href="" aria-label="1"></a><span class="fu">table</span>(sleep<span class="sc">$</span>group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ 1  2 
+10 10 </code></pre>
+</div>
+</div>
+<p>Нужно проверить форму распределения в обеих группах.</p>
+</section>
+<section id="нормально-ли-распределена-зависимая-переменная-в-группах" class="slide level2">
+<h2>Нормально ли распределена зависимая переменная в группах?</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="" aria-label="1"></a><span class="fu">qqPlot</span>(sleep<span class="sc">$</span>extra[sleep<span class="sc">$</span>group <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb107-2"><a href="" aria-label="2"></a><span class="fu">qqPlot</span>(sleep<span class="sc">$</span>extra[sleep<span class="sc">$</span>group <span class="sc">==</span> <span class="dv">2</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-71-1.png" width="960" class="r-stretch"><p>Хорошо. Можно аппроксимировать нормальным распределением</p>
+</section>
+<section id="парный-t-тест-в-r" class="slide level2">
+<h2>Парный t-тест в R</h2>
+<p>Сравним увеличение продолжительности сна при помощи <strong>парного</strong> t-теста.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="" aria-label="1"></a><span class="fu">t.test</span>(<span class="at">x =</span> sleep<span class="sc">$</span>extra[sleep<span class="sc">$</span>group <span class="sc">==</span> <span class="dv">1</span>],</span>
+<span id="cb108-2"><a href="" aria-label="2"></a>       <span class="at">y =</span> sleep<span class="sc">$</span>extra[sleep<span class="sc">$</span>group <span class="sc">==</span> <span class="dv">2</span>],</span>
+<span id="cb108-3"><a href="" aria-label="3"></a>       <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Paired t-test
+
+data:  sleep$extra[sleep$group == 1] and sleep$extra[sleep$group == 2]
+t = -4.0621, df = 9, p-value = 0.002833
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -2.4598858 -0.7001142
+sample estimates:
+mean difference 
+          -1.58 </code></pre>
+</div>
+</div>
+</section>
+<section id="опишем-результаты-1" class="slide level2">
+<h2>Опишем результаты</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Paired t-test
+
+data:  sleep$extra[sleep$group == 1] and sleep$extra[sleep$group == 2]
+t = -4.0621, df = 9, p-value = 0.002833
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -2.4598858 -0.7001142
+sample estimates:
+mean difference 
+          -1.58 </code></pre>
+</div>
+</div>
+<ul>
+<li>Различия изменения продолжительности сна при применении двух препаратов были достоверны (<span class="math inline">\(t_{9} = -4.06\)</span>, <span class="math inline">\(p = &lt; 0.01\)</span>)</li>
+</ul>
+<p><strong>Кстати, если бы мы не учли зависимость между группами, мы пришли бы к неверному выводу.</strong> В этом можно убедиться, выполнив этот код:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="" aria-label="1"></a><span class="fu">t.test</span>(<span class="at">x =</span> sleep<span class="sc">$</span>extra[sleep<span class="sc">$</span>group <span class="sc">==</span> <span class="dv">1</span>],</span>
+<span id="cb111-2"><a href="" aria-label="2"></a>       <span class="at">y =</span> sleep<span class="sc">$</span>extra[sleep<span class="sc">$</span>group <span class="sc">==</span> <span class="dv">2</span>],</span>
+<span id="cb111-3"><a href="" aria-label="3"></a>       <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="график-со-средними-и-доверительными-интервалами-1" class="slide level2">
+<h2>График со средними и доверительными интервалами</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="" aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> sleep, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(group), <span class="at">y =</span> extra)) <span class="sc">+</span></span>
+<span id="cb112-2"><a href="" aria-label="2"></a>  <span class="fu">stat_summary</span>(<span class="at">fun.data =</span> mean_cl_normal)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="04_hypothesis_testing_files/figure-revealjs/unnamed-chunk-75-1.png" width="960" class="r-stretch"></section>
+<section id="take-home-messages" class="slide level2">
+<h2>Take-home messages</h2>
+<ul>
+<li>По центральной предельной теореме выборочные средние нормально распределены <span class="math inline">\(\bar X \sim N(\mu, \sigma / \sqrt{n})\)</span>.</li>
+<li>Доверительный интервал к среднему значению можно построить из нормального распределения, если известна <span class="math inline">\(\sigma\)</span> в генеральной совокупности, или из <span class="math inline">\(t\)</span>-распределения, если она не известна.</li>
+<li>При тестировании нулевой гипотезы оценивают вероятность получения данного или более экстремального значения тестовой статистики при условии, что <span class="math inline">\(H_0\)</span> справедлива. Если эта вероятность меньше выбранного критического уровня значимости, то нулевую гипотезу отвергают.</li>
+<li>Для сравнения выборочных средних лучше использовать t-критерий в модификации Уэлча, который учитывает, что дисперсии в группах могут быть разными.</li>
+<li>Средние в независимых выборках нужно сравнивать двухвыборочным t-тестом.</li>
+<li>Если выборки зависимы — нужно это учесть, поэтому для сравнения средних используется парный t-тест.</li>
+</ul>
+</section>
+<section id="дополнительные-ресурсы" class="slide level2">
+<h2>Дополнительные ресурсы</h2>
+<ul>
+<li>OpenIntro: Statistics</li>
+<li>Quinn, Keough, 2002</li>
+<li>Sokal, Rohlf, 1995</li>
+<li>Zar, 1999</li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="04_hypothesis_testing_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="04_hypothesis_testing_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="04_hypothesis_testing_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="04_hypothesis_testing_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="04_hypothesis_testing_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="04_hypothesis_testing_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="04_hypothesis_testing_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="04_hypothesis_testing_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="04_hypothesis_testing_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="04_hypothesis_testing_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="04_hypothesis_testing_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 1080,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+
+          fireSlideEnter();
+
+    
+
+          // dispatch for shiny
+
+          if (window.jQuery) {
+
+            if (previousSlide) {
+
+              window.jQuery(previousSlide).trigger("hidden");
+
+            }
+
+            if (currentSlide) {
+
+              window.jQuery(currentSlide).trigger("shown");
+
+            }
+
+          }
+
+        }
+
+    
+
+        // hookup for slidy
+
+        if (window.w3c_slidy) {
+
+          window.w3c_slidy.add_observer(function (slide_num) {
+
+            // slide_num starts at position 1
+
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
+          });
+
+        }
+
+    
+
+      })();
+
+    </script>
+
+    
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
