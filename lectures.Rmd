@@ -165,7 +165,7 @@ ggplot(df2, aes(x = Var1, y = Freq)) +
 
 <!-- <br> -->
 
-[Презентация](03.1_descriptive_statistics.html)
+[Презентация](03_descriptive_statistics_normal_distribution.html)
 
 [Код](03_descriptive_statistics_normal_distribution_code.R)
 
