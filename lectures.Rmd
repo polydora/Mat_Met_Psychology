@@ -257,6 +257,10 @@ write.table(x = df, file = "Data/dataset_variant_3.csv", sep = ";", row.names = 
 
 [Объект `population`](data/population.RData)
 
+[Код для занятия 1](04_hypothesis_testing_code.R)
+[Код для занятия 2](04_hypothesis_testing_code_Part_2.R)
+[данные для занятия](data/aml.csv)
+
 <!-- ### Домашнее задание № 4 -->
 
 
